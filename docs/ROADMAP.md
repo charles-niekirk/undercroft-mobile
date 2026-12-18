@@ -65,7 +65,7 @@ What can run at once. Each wave starts when everything it depends on has merged.
     LICENSE-APACHE and `.gitignore`.
   - `CLAUDE.md`, `docs/ROADMAP.md` (this file) and `docs/ARCHITECTURE.md`, plus
     `docs/HANDOFF.md` from the API repo.
-- [ ] **0.2 Project skeleton and tab shell** — `chore/0.2-skeleton`
+- [x] **0.2 Project skeleton and tab shell** — `chore/0.2-skeleton`
   - Depends on: 0.1
   - Model: **Opus 5.5** (the AGP 9 module split, the SwiftUI ↔ Compose tab shell, and Metro
     and Nav3 wiring set patterns every later PR copies)
