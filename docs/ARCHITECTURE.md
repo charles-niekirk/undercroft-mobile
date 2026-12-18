@@ -307,7 +307,7 @@ Xcode 27). Newer releases are noted where we don't take them.
 | ktlint / ktlint-gradle / compose-rules | 2.0.0 / 15.0.1 / 0.7.0 | **Coordinates changed:** ktlint 2 is `io.github.ktlint.core` (Pinterest no longer maintains it); compose-rules is `io.nlopez.compose.rules:ktlint`, and 0.7.0 is the first release for ktlint 2. Both target Java 17 bytecode. detekt 2 is still alpha. |
 | Turbine | 1.2.1 | Added with the first Flow test. |
 | maplibre-compose | 0.21.0 or 0.22.x | Chosen in 6.1. |
-| Xcode | 27 | Kotlin 2.5.0's tested Xcode. GitHub's `macos-latest` ships 26.x, so 0.3 pins an image that has 27. |
+| Xcode | 27 | Kotlin 2.5.0's tested Xcode. GitHub's `macos-latest` ships 26.x, so `ios.yml` pins the `xcode-27` runner and fails if the Xcode major version isn't 27. |
 
 ### Lint and warnings
 

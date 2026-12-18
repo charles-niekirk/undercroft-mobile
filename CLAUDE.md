@@ -120,13 +120,21 @@ Branches are named `<type>/<pr-id>-<slug>`, for example `feat/1.3-report-state` 
 
 ```bash
 ./gradlew build                 # compiles, lints, runs Android host and common tests
-./gradlew iosSimulatorArm64Test # on macOS
+./gradlew iosSimulatorArm64Test # on macOS: required locally, CI doesn't gate on it
 ./gradlew verifyRoborazziDebug  # when UI changed
 ```
 
-CI runs the same on Linux (build, lint, Android tests, screenshots) and macOS (iOS
-simulator tests, `xcodebuild` of the simulator app). Warnings in our own modules are
-errors (`allWarningsAsErrors`); the SDK's generated code is exempt.
+Run `iosSimulatorArm64Test` locally before every push, and the `xcodebuild` simulator
+build too when `iosApp` changed. Record both in the PR's test plan.
+
+**CI has one gate: Linux** (`ci.yml`: build, lint, Android host and common tests, and
+screenshots once 1.2 adds them). The macOS job (`ios.yml`: `iosSimulatorArm64Test` and the
+unsigned `xcodebuild`, on the pinned `xcode-27` runner) is **not a PR gate**. GitHub's
+macOS arm64 hosted runners are not being assigned to this owner's repositories, so a
+required macOS job would block every PR. It runs on pushes to main, nightly and on demand,
+and a red run is a reason to fix main, not to block a PR. Never make it a required check.
+Warnings in our own modules are errors (`allWarningsAsErrors`); the SDK's generated code
+is exempt.
 
 ### Dependencies and versions
 
@@ -146,6 +154,8 @@ errors (`allWarningsAsErrors`); the SDK's generated code is exempt.
 - Fixtures use fictional values: postcode `ZZ1 1ZZ` (and similar `ZZ` postcodes) and
   9-prefixed UPRNs (`900000000001`), as the API repo does. Never commit a real person's
   address.
+- iOS simulator tests (`iosSimulatorArm64Test`) run on your Mac before you push, because
+  CI doesn't gate PRs on them (see Gates). Say in the test plan that you ran them.
 - Flows are tested with Turbine and `kotlinx-coroutines-test`. Time-based rules
   (retention, Retry-After) take an injected `Clock`.
 - Screenshot tests (Roborazzi, Android host) cover card states: each severity, each
@@ -183,7 +193,8 @@ errors (`allWarningsAsErrors`); the SDK's generated code is exempt.
 
    ## Test plan
    - [x] ./gradlew build
-   - [x] ./gradlew iosSimulatorArm64Test
+   - [x] ./gradlew iosSimulatorArm64Test (run locally; the macOS CI job is not a PR gate)
+   - [x] xcodebuild simulator build (if iosApp changed)
    - [x] ./gradlew verifyRoborazziDebug (if UI changed)
    - [ ] <manual checks, if any>
 
@@ -201,7 +212,7 @@ errors (`allWarningsAsErrors`); the SDK's generated code is exempt.
    <anything deliberately left out, or "None">
    ```
 
-4. Get CI green, then stop. Do not start the next PR.
+4. Get the Linux CI job green, then stop. Do not start the next PR.
 
 ## Per-PR session prompt
 
@@ -220,11 +231,11 @@ Implement PR <ID> "<title>" for Undercroft mobile (github.com/charles-niekirk/un
    pass tests. No scope creep beyond the roadmap entry. Note follow-ups in the PR.
 4. Keep every hard rule in CLAUDE.md. Never call the live API in tests; use
    MockEngine and fixtures/. Never commit a key.
-5. Before pushing: ./gradlew build, ./gradlew iosSimulatorArm64Test, and
+5. Before pushing: ./gradlew build, ./gradlew iosSimulatorArm64Test (locally: CI doesn't run it on PRs), and
    ./gradlew verifyRoborazziDebug if UI changed.
 6. Tick the PR's checkbox in docs/ROADMAP.md (as its own commit).
 7. Push and open the PR with `gh pr create` (summary, commits, test plan, rules,
-   API notes, follow-ups). Get CI green, then stop. Do not start the next PR.
+   API notes, follow-ups). Get the Linux CI job green, then stop. Do not start the next PR.
 ```
 
 Example: `Implement PR 1.3 "Report stream state" for Undercroft mobile …`.
@@ -240,7 +251,7 @@ One orchestrator session runs the roadmap. It never implements a PR itself.
 - **🔑 entries** wait until the maintainer confirms the prerequisite.
 - **Review** each PR against its entry's scope and "Done when", the PR body's Rules
   checklist, and the hard rules above. Ask for fixes in the same session.
-- **Merge** with a squash once CI is green on both jobs. Merge a PR before starting any
+- **Merge** with a squash once the Linux CI job is green and the PR's test plan records the local iOS test run. Merge a PR before starting any
   session that depends on it.
 - **Expected conflicts:** `gradle/libs.versions.toml`, the Metro `AppGraph`, each tab's
   Nav3 key registry, and string resources. Parallel PRs each add lines there; resolve by
