@@ -155,7 +155,7 @@ What can run at once. Each wave starts when everything it depends on has merged.
     - client rebuild and close;
     - that no header reaches any logger;
     - the key surviving an app restart on both platforms (manual).
-- [ ] **1.2 Design system** ∥ — `feat/1.2-design-system`
+- [x] **1.2 Design system** ∥ — `feat/1.2-design-system`
   - Depends on: 0.4
   - Model: **Opus 5.5** (the client's hard rules live in these components)
   - Theme, light and dark.
