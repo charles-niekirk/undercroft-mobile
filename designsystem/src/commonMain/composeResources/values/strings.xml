@@ -57,4 +57,6 @@
     <!-- Summary counts. -->
     <string name="summary_count_description">%1$d %2$s</string>
 
+    <!-- Attributions. Their text comes from the API and is shown unmodified. -->
+    <string name="attributions_heading">Data sources</string>
 </resources>
