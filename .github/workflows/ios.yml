@@ -1,0 +1,73 @@
+name: iOS
+
+# NOT A PR GATE. GitHub's macOS arm64 hosted runners are not being assigned to this
+# owner's repositories (capacity: five attempts in the API repo were never picked up), so
+# a required macOS job would block every PR forever. This workflow runs on pushes to main,
+# nightly and on demand instead. Each PR's test plan records a local
+# `./gradlew iosSimulatorArm64Test` (and the xcodebuild below when iosApp changes).
+# See CLAUDE.md, "Gates".
+#
+# Never add this workflow to branch protection's required checks.
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Kotlin 2.5.0's tested Xcode. The runner label is pinned, and the step below fails
+  # loudly if the image ships another major version. GitHub's `macos-latest` has 26.x.
+  XCODE_MAJOR: "27"
+
+jobs:
+  ios:
+    name: iOS simulator tests and build
+    runs-on: xcode-27
+    timeout-minutes: 60
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+
+      - name: Check the Xcode version
+        run: |
+          xcodebuild -version
+          major="$(xcodebuild -version | awk '/^Xcode/ { split($2, v, "."); print v[1] }')"
+          if [ "$major" != "$XCODE_MAJOR" ]; then
+            echo "::error::Expected Xcode $XCODE_MAJOR, the runner has Xcode $major"
+            exit 1
+          fi
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
+
+      - name: iOS simulator tests
+        run: ./gradlew iosSimulatorArm64Test --stacktrace
+
+      # The Xcode build runs embedAndSignAppleFrameworkForXcode itself, so it builds the
+      # Kotlin framework too.
+      - name: Build the simulator app (unsigned)
+        run: |
+          xcodebuild \
+            -project iosApp/iosApp.xcodeproj \
+            -scheme iosApp \
+            -sdk iphonesimulator \
+            -configuration Debug \
+            CODE_SIGNING_ALLOWED=NO \
+            build
