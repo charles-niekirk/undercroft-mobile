@@ -91,7 +91,7 @@ git submodule update --init                 # the SDK (from PR 0.4)
 ./gradlew allTests                          # common, Android host and iOS simulator tests
 ./gradlew testAndroidHostTest               # Android host tests only
 ./gradlew iosSimulatorArm64Test             # iOS tests (macOS only)
-./gradlew verifyRoborazziDebug              # screenshot tests (recordRoborazziDebug to update); added in 1.2, which confirms the name
+./gradlew verifyRoborazziAndroidHostTest    # screenshot tests against the goldens (recordRoborazziAndroidHostTest to update)
 open iosApp/iosApp.xcodeproj                # run the iOS app from Xcode (scheme iosApp)
 xcodebuild -project iosApp/iosApp.xcodeproj -scheme iosApp -sdk iphonesimulator -configuration Debug CODE_SIGNING_ALLOWED=NO build
 ```
@@ -121,14 +121,14 @@ Branches are named `<type>/<pr-id>-<slug>`, for example `feat/1.3-report-state` 
 ```bash
 ./gradlew build                 # compiles, lints, runs Android host and common tests
 ./gradlew iosSimulatorArm64Test # on macOS: required locally, CI doesn't gate on it
-./gradlew verifyRoborazziDebug  # when UI changed
+./gradlew verifyRoborazziAndroidHostTest  # when UI changed
 ```
 
 Run `iosSimulatorArm64Test` locally before every push, and the `xcodebuild` simulator
 build too when `iosApp` changed. Record both in the PR's test plan.
 
 **CI has one gate: Linux** (`ci.yml`: build, lint, Android host and common tests, and
-screenshots once 1.2 adds them). The macOS job (`ios.yml`: `iosSimulatorArm64Test` and the
+the screenshot verify). The macOS job (`ios.yml`: `iosSimulatorArm64Test` and the
 unsigned `xcodebuild`, on the pinned `xcode-27` runner) is **not a PR gate**. GitHub's
 macOS arm64 hosted runners are not being assigned to this owner's repositories, so a
 required macOS job would block every PR. It runs on pushes to main, nightly and on demand,
@@ -160,7 +160,9 @@ is exempt.
   (retention, Retry-After) take an injected `Clock`.
 - Screenshot tests (Roborazzi, Android host) cover card states: each severity, each
   unavailable reason, stale, both precisions, the precision note, jurisdiction banners
-  and attributions, in light and dark.
+  and attributions, in light and dark. The goldens are committed in each module's
+  `screenshots/` folder and use fixture data only; re-record them with
+  `./gradlew recordRoborazziAndroidHostTest` and check the new images before committing.
 - A manual check against the live API, with your own key, is fine, and goes in the PR's
   test plan. Never automate it.
 
@@ -195,7 +197,7 @@ is exempt.
    - [x] ./gradlew build
    - [x] ./gradlew iosSimulatorArm64Test (run locally; the macOS CI job is not a PR gate)
    - [x] xcodebuild simulator build (if iosApp changed)
-   - [x] ./gradlew verifyRoborazziDebug (if UI changed)
+   - [x] ./gradlew verifyRoborazziAndroidHostTest (if UI changed)
    - [ ] <manual checks, if any>
 
    ## Rules
@@ -232,7 +234,7 @@ Implement PR <ID> "<title>" for Undercroft mobile (github.com/charles-niekirk/un
 4. Keep every hard rule in CLAUDE.md. Never call the live API in tests; use
    MockEngine and fixtures/. Never commit a key.
 5. Before pushing: ./gradlew build, ./gradlew iosSimulatorArm64Test (locally: CI doesn't run it on PRs), and
-   ./gradlew verifyRoborazziDebug if UI changed.
+   ./gradlew verifyRoborazziAndroidHostTest if UI changed.
 6. Tick the PR's checkbox in docs/ROADMAP.md (as its own commit).
 7. Push and open the PR with `gh pr create` (summary, commits, test plan, rules,
    API notes, follow-ups). Get the Linux CI job green, then stop. Do not start the next PR.
