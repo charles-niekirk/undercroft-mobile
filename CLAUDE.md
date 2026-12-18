@@ -84,16 +84,20 @@ These come from the API's rules and its data licences (see
 
 ```bash
 git submodule update --init                 # the SDK (from PR 0.4)
-./gradlew build                             # everything, including tests and lint
-./gradlew ktlintCheck                       # lint (tool confirmed in 0.2)
+./gradlew build                             # everything: compile, lint, Android host and (on macOS) iOS simulator tests
+./gradlew ktlintCheck                       # lint: ktlint 2 with compose-rules
+./gradlew ktlintFormat                      # fix what lint can fix
 ./gradlew :androidApp:installDebug          # run on an emulator or device
 ./gradlew allTests                          # common, Android host and iOS simulator tests
+./gradlew testAndroidHostTest               # Android host tests only
 ./gradlew iosSimulatorArm64Test             # iOS tests (macOS only)
-./gradlew verifyRoborazziDebug              # screenshot tests (recordRoborazziDebug to update)
-open iosApp/iosApp.xcodeproj                # run the iOS app from Xcode
+./gradlew verifyRoborazziDebug              # screenshot tests (recordRoborazziDebug to update); added in 1.2, which confirms the name
+open iosApp/iosApp.xcodeproj                # run the iOS app from Xcode (scheme iosApp)
+xcodebuild -project iosApp/iosApp.xcodeproj -scheme iosApp -sdk iphonesimulator -configuration Debug CODE_SIGNING_ALLOWED=NO build
 ```
 
-0.2 sets the exact task names. If they differ, fix this section in that PR.
+The Xcode build runs `./gradlew :composeApp:embedAndSignAppleFrameworkForXcode` as its
+first phase, so it builds the Kotlin framework itself.
 
 ## Conventions
 

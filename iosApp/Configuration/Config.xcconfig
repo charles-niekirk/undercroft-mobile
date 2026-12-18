@@ -1,0 +1,5 @@
+// Shared settings for the iosApp target. Set TEAM_ID locally (never commit one) to run
+// on a device; the simulator needs no signing.
+TEAM_ID=
+BUNDLE_ID=live.undercroft.app
+APP_NAME=Undercroft
