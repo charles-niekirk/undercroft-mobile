@@ -1,0 +1,3 @@
+[submodule "sdk/undercroft"]
+	path = sdk/undercroft
+	url = https://github.com/charles-niekirk/undercroft.git
