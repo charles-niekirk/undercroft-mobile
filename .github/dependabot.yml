@@ -1,0 +1,28 @@
+version: 2
+updates:
+  # Kotlin, Ktor, kotlinx.serialization, coroutines and kotlinx-datetime stay on the SDK's
+  # pins: ignore them here and bump them with the SDK (see CLAUDE.md, "Dependencies").
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    ignore:
+      - dependency-name: "org.jetbrains.kotlin*"
+      - dependency-name: "org.jetbrains.kotlin:*"
+      - dependency-name: "io.ktor*"
+      - dependency-name: "org.jetbrains.kotlinx:kotlinx-serialization*"
+      - dependency-name: "org.jetbrains.kotlinx:kotlinx-coroutines*"
+      - dependency-name: "org.jetbrains.kotlinx:kotlinx-datetime*"
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+
+  # The SDK pin moves only in a PR that says why (CLAUDE.md), so this proposes bumps and
+  # a human decides. The submodule arrives in 0.4; until then there is nothing to update.
+  - package-ecosystem: gitsubmodule
+    directory: /
+    schedule:
+      interval: weekly

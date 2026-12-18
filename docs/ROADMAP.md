@@ -91,19 +91,26 @@ What can run at once. Each wave starts when everything it depends on has merged.
   - Update CLAUDE.md "Commands" with the real task names.
   - Done when: `./gradlew build` and lint pass, and the Android debug app and iOS simulator
     app both launch showing two tabs. On iOS the tab bar is the native `TabView`.
-- [ ] **0.3 CI** ∥ — `ci/0.3-ci`
+- [x] **0.3 CI** ∥ — `ci/0.3-ci`
   - Depends on: 0.2
   - Model: **Sonnet 5.5** (standard workflow wiring)
   - GitHub Actions:
-    - **Linux:** `./gradlew build`, lint, Android host tests, Roborazzi verify.
-    - **macOS:** an image with Xcode 27 (pinned and recorded), `iosSimulatorArm64Test`,
-      and `xcodebuild` of the simulator app without signing.
+    - **Linux (the PR gate, `ci.yml`):** `./gradlew build` (compile, lint, Android host and
+      common tests). Roborazzi verify joins it in 1.2, which adds the task.
+    - **macOS (`ios.yml`), not a PR gate:** the `xcode-27` runner (pinned, with a guard on
+      the Xcode major version), `iosSimulatorArm64Test`, and `xcodebuild` of the simulator
+      app without signing. Runs on pushes to main, nightly and on demand. **Owner decision,
+      2026-12-18:** GitHub's macOS arm64 hosted runners are not being assigned to this
+      owner's repositories, so a required macOS job would block every PR. Each PR's test
+      plan records a local `./gradlew iosSimulatorArm64Test` instead (and the `xcodebuild`
+      simulator build when `iosApp` changes).
   - Checkout with `submodules: true` from the start. Gradle caching
     (`gradle/actions/setup-gradle`).
   - Dependabot for gradle, github-actions and gitsubmodule.
   - A PR template matching the body in CLAUDE.md (with its Rules checklist). Issue
     templates: bug, and rule breach (a card shown in a way that breaks a hard rule).
-  - Done when: both jobs are green on the PR.
+  - Done when: the Linux job is green on the PR. The macOS workflow is triggered once from
+    the branch; it isn't required to pass.
 - [ ] **0.4 SDK wiring and fixtures** ∥ — `build/0.4-sdk`
   - Depends on: 0.2, API‑A
   - Model: **Opus 5.5** (a composite build across repos, and fixtures every later test uses)

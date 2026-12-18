@@ -1,0 +1,45 @@
+name: CI
+
+# The PR gate. Linux only: compile, lint, and the Android host and common JVM tests.
+# The iOS checks run on macOS in ios.yml, which is deliberately not a gate.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    name: build, lint, Android host tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+
+      # Caches Gradle's dependencies and build cache. It writes the cache only from main.
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
+
+      # On Linux the Kotlin plugin disables the iOS targets, so `build` skips Kotlin/Native
+      # compilation and the iOS tests. Those run in ios.yml.
+      - name: Build, lint and test
+        run: ./gradlew build --stacktrace
+
+      # Screenshot tests arrive in 1.2, which adds the Roborazzi task and wires
+      # `./gradlew verifyRoborazziDebug` in here (confirming the task name first).
