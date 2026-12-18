@@ -1,0 +1,6 @@
+{
+  "type": "urn:undercroft:problem:not-ready",
+  "title": "Service not ready",
+  "status": 503,
+  "detail": "Reports are not configured."
+}

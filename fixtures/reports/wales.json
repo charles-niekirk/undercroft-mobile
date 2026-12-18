@@ -1,0 +1,258 @@
+{
+  "query": {
+    "postcode": "ZZ2 1ZZ"
+  },
+  "generated_at": "2026-12-11T09:30:01Z",
+  "precision": "POSTCODE_CENTROID_ONLY",
+  "coordinates": {
+    "wgs84": {
+      "latitude": 51.6,
+      "longitude": -3.4
+    },
+    "bng": {
+      "easting": 300000.0,
+      "northing": 190000.0
+    }
+  },
+  "jurisdiction": {
+    "country": "WALES",
+    "unsupported_sources": [
+      "PLANNING_DATA",
+      "EA_FLOOD_WARNINGS",
+      "EA_FLOOD_RISK",
+      "EA_ENVIRONMENT",
+      "DEFRA_NOISE",
+      "SEPA_FLOOD"
+    ],
+    "banner_message": "Coverage in Wales is partial. Several national datasets used here cover England only, so their checks are marked out of jurisdiction. Flood risk comes from Natural Resources Wales's flood risk map, which has no status for planning. Check planning constraints with the local council, and planning flood zones with Natural Resources Wales."
+  },
+  "summary": {
+    "red": 0,
+    "amber": 0,
+    "info": 1,
+    "clear": 2,
+    "unavailable": 6
+  },
+  "cards": [
+    {
+      "id": "crime.street",
+      "category": "NEIGHBOURHOOD",
+      "severity": "INFO",
+      "title": "Crime nearby",
+      "summary": "42 crimes recorded by the police in the area around the centre of ZZ2 1ZZ (within about a mile, 1.6 km, of the middle of its 250 m grid square) in the 12 months to Sep 2026. Most common: anti-social behaviour (18).",
+      "caveats": [
+        "This counts crimes the police recorded within about a mile of the middle of the 250 m grid square the property is in, not at the property itself, and busy town centres, shops and stations raise it. Locations are rounded to the nearest street, and not every crime is reported or recorded.",
+        "Shown for context, not rated: the police archive Undercroft compares neighbourhoods with is not loaded here, so it cannot say whether this count is high or low."
+      ],
+      "details": {
+        "total": 42,
+        "period": {
+          "from": "2025-10",
+          "to": "2026-09",
+          "months_covered": 12
+        },
+        "by_category": [
+          {
+            "category": "anti-social-behaviour",
+            "count": 18,
+            "label": "Anti-social behaviour"
+          },
+          {
+            "category": "vehicle-crime",
+            "count": 14,
+            "label": "Vehicle crime"
+          },
+          {
+            "category": "burglary",
+            "count": 10,
+            "label": "Burglary"
+          }
+        ]
+      },
+      "provenance": {
+        "source_id": "POLICE_UK",
+        "source_dataset": "Street-level crime (data.police.uk)",
+        "source_url": "https://data.police.uk/docs/method/crime-street/",
+        "licence": "OGL-UK-3.0",
+        "match_type": "AREA_STATISTIC",
+        "retrieved_at": "2026-12-11T09:30:00Z",
+        "data_as_of": "2026-09-01",
+        "cached": false,
+        "stale": false
+      }
+    },
+    {
+      "id": "flood.rivers-sea",
+      "category": "FLOOD_RISK",
+      "severity": "CLEAR",
+      "title": "No mapped flood risk from rivers and the sea",
+      "summary": "This postcode's centre is outside every area shown on NRW's Flood Risk Assessment Wales map as at risk of flooding from rivers and the sea. That does not rule flooding out: the maps cover only what the agency has modelled.",
+      "caveats": [
+        "None recorded in national open data; verify with the local council.",
+        "Natural Resources Wales says its flood mapping is based on areas at risk of flooding and is not specific to individual properties.",
+        "Matched at this postcode's centre, not at the property itself. A postcode can straddle a boundary, so check the property's own address."
+      ],
+      "details": {
+        "layers": [],
+        "risk_band": null
+      },
+      "provenance": {
+        "source_id": "NRW_FLOOD",
+        "source_dataset": "Flood Risk Assessment Wales: Flood Risk from Rivers and Flood Risk from the Sea",
+        "source_url": "https://datamap.gov.wales/layergroups/inspire-nrw:FloodRiskAssessmentWales",
+        "licence": "OGL-UK-3.0",
+        "match_type": "CONTAINED_IN_POLYGON",
+        "retrieved_at": "2026-12-11T09:30:00Z",
+        "cached": false,
+        "stale": false
+      }
+    },
+    {
+      "id": "ground.coal-mining",
+      "category": "GROUND",
+      "severity": "CLEAR",
+      "title": "Coal mining: outside the reporting area",
+      "summary": "No part of the coal mining reporting area (the coalfields where the Coal Authority holds records of coal mining) is within 50 m of this postcode's centre.",
+      "caveats": [
+        "None recorded in national open data; verify with the local council.",
+        "These areas are mapped for planning, not for individual properties. A Coal Authority mining report gives the record for a specific property."
+      ],
+      "details": {
+        "coal_mining_area": false,
+        "high_risk_area": false,
+        "low_risk_area": false,
+        "search_distance_metres": 50
+      },
+      "provenance": {
+        "source_id": "COAL_AUTHORITY",
+        "source_dataset": "Coal Authority Development High Risk Area and Development Low Risk Area (coal mining reporting area)",
+        "source_url": "https://www.gov.uk/government/publications/coal-mining-data-development-high-risk-areas",
+        "licence": "OGL-UK-3.0",
+        "match_type": "PROXIMITY_METRES",
+        "retrieved_at": "2026-12-11T09:30:00Z",
+        "cached": false,
+        "stale": false
+      }
+    },
+    {
+      "id": "planning.constraints",
+      "category": "RENOVATION_RESTRICTIONS",
+      "severity": "UNAVAILABLE",
+      "title": "Planning constraints",
+      "summary": "This source does not cover Wales, so this check was not made.",
+      "caveats": [],
+      "provenance": {
+        "source_id": "PLANNING_DATA",
+        "source_dataset": "planning.data.gov.uk entities",
+        "source_url": "https://www.planning.data.gov.uk/",
+        "licence": "OGL-UK-3.0",
+        "cached": false,
+        "stale": false
+      },
+      "unavailable_reason": "OUT_OF_JURISDICTION"
+    },
+    {
+      "id": "flood.live",
+      "category": "FLOOD_RISK",
+      "severity": "UNAVAILABLE",
+      "title": "Live flood warnings",
+      "summary": "This source does not cover Wales, so this check was not made.",
+      "caveats": [],
+      "provenance": {
+        "source_id": "EA_FLOOD_WARNINGS",
+        "source_dataset": "Environment Agency real-time flood warnings and alerts",
+        "source_url": "https://environment.data.gov.uk/flood-monitoring/doc/reference",
+        "licence": "OGL-UK-3.0",
+        "cached": false,
+        "stale": false
+      },
+      "unavailable_reason": "OUT_OF_JURISDICTION"
+    },
+    {
+      "id": "flood.zone",
+      "category": "FLOOD_RISK",
+      "severity": "UNAVAILABLE",
+      "title": "Long-term flood risk",
+      "summary": "This source does not cover Wales, so this check was not made.",
+      "caveats": [],
+      "provenance": {
+        "source_id": "EA_FLOOD_RISK",
+        "source_dataset": "Flood Map for Planning: Flood Zones 2 and 3 (rivers and sea)",
+        "source_url": "https://environment.data.gov.uk/dataset/04532375-a198-476e-985e-0579a0a11b47",
+        "licence": "OGL-UK-3.0",
+        "cached": false,
+        "stale": false
+      },
+      "unavailable_reason": "OUT_OF_JURISDICTION"
+    },
+    {
+      "id": "environment.noise",
+      "category": "ENVIRONMENT",
+      "severity": "UNAVAILABLE",
+      "title": "Road and rail noise",
+      "summary": "This source does not cover Wales, so this check was not made.",
+      "caveats": [],
+      "provenance": {
+        "source_id": "DEFRA_NOISE",
+        "source_dataset": "Defra strategic noise mapping, England round 4: road and rail Lden",
+        "source_url": "https://www.gov.uk/government/publications/strategic-noise-mapping-2022",
+        "licence": "OGL-UK-3.0",
+        "cached": false,
+        "stale": false
+      },
+      "unavailable_reason": "OUT_OF_JURISDICTION"
+    },
+    {
+      "id": "environment.landfill",
+      "category": "ENVIRONMENT",
+      "severity": "UNAVAILABLE",
+      "title": "Historic landfill",
+      "summary": "This source does not cover Wales, so this check was not made.",
+      "caveats": [],
+      "provenance": {
+        "source_id": "EA_ENVIRONMENT",
+        "source_dataset": "Historic Landfill Sites",
+        "source_url": "https://environment.data.gov.uk/dataset/7a955570-d465-11e4-a37c-f0def148f590",
+        "licence": "Environment Agency Conditional Licence",
+        "cached": false,
+        "stale": false
+      },
+      "unavailable_reason": "OUT_OF_JURISDICTION"
+    },
+    {
+      "id": "epc.certificate",
+      "category": "RUNNING_COSTS",
+      "severity": "UNAVAILABLE",
+      "title": "Energy Performance Certificate",
+      "summary": "This check needs the specific property (its UPRN). Choose the address to see it.",
+      "caveats": [],
+      "provenance": {
+        "source_id": "EPC",
+        "source_dataset": "Energy Performance of Buildings Register (domestic)",
+        "source_url": "https://get-energy-performance-data.communities.gov.uk",
+        "licence": "OGL-UK-3.0",
+        "cached": false,
+        "stale": false
+      },
+      "unavailable_reason": "NO_PROPERTY_MATCH"
+    }
+  ],
+  "attributions": [
+    {
+      "text": "Contains OS data © Crown copyright and database right 2026. Contains Royal Mail data © Royal Mail copyright and database right 2026. Source: Office for National Statistics licensed under the Open Government Licence v3.0.",
+      "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    },
+    {
+      "text": "Contains public sector information from data.police.uk licensed under the Open Government Licence v3.0.",
+      "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    },
+    {
+      "text": "Contains Natural Resources Wales information © Natural Resources Wales and database right. All rights reserved.",
+      "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    },
+    {
+      "text": "Contains public sector information licensed under the Open Government Licence v3.0. © The Coal Authority.",
+      "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+  ]
+}

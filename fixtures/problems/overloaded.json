@@ -1,0 +1,6 @@
+{
+  "type": "urn:undercroft:problem:overloaded",
+  "title": "Server busy",
+  "status": 503,
+  "detail": "Too many API key checks are running. Retry after a second."
+}

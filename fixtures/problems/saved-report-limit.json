@@ -1,0 +1,6 @@
+{
+  "type": "urn:undercroft:problem:saved-report-limit",
+  "title": "Saved report limit reached",
+  "status": 429,
+  "detail": "This API key holds as many unexpired saved reports as it may."
+}

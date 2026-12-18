@@ -1,0 +1,6 @@
+{
+  "type": "urn:undercroft:problem:unsupported-territory",
+  "title": "Unsupported territory",
+  "status": 422,
+  "detail": "Postcodes in the Channel Islands and the Isle of Man are not supported."
+}

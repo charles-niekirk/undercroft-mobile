@@ -1,0 +1,6 @@
+{
+  "type": "urn:undercroft:problem:timeout",
+  "title": "Request timed out",
+  "status": 504,
+  "detail": "The postcode lookup did not answer in time."
+}

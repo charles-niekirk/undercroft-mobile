@@ -1,0 +1,51 @@
+{
+  "postcode": "ZZ1 2ZZ",
+  "country": "ENGLAND",
+  "centre": {
+    "wgs84": {
+      "latitude": 51.51,
+      "longitude": -1.51
+    }
+  },
+  "addresses": [
+    {
+      "uprn": "900000000011",
+      "coordinates": {
+        "wgs84": {
+          "latitude": 51.51003,
+          "longitude": -1.51004
+        }
+      },
+      "precision": "BUILDING_UPRN"
+    },
+    {
+      "uprn": "900000000012",
+      "coordinates": {
+        "wgs84": {
+          "latitude": 51.51008,
+          "longitude": -1.50996
+        }
+      },
+      "precision": "BUILDING_UPRN"
+    }
+  ],
+  "sources": [
+    {
+      "source": "EPC",
+      "unavailable_reason": "UPSTREAM_ERROR"
+    },
+    {
+      "source": "ONSUD"
+    }
+  ],
+  "attributions": [
+    {
+      "text": "Contains OS data © Crown copyright and database right 2026; Source: Office for National Statistics licensed under the Open Government Licence v.3.0",
+      "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    },
+    {
+      "text": "Contains OS data © Crown copyright and database right 2026",
+      "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+  ]
+}

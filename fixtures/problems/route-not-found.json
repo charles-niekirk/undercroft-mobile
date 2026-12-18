@@ -1,0 +1,6 @@
+{
+  "type": "urn:undercroft:problem:route-not-found",
+  "title": "Not found",
+  "status": 404,
+  "detail": "No route matches this path."
+}

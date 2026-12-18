@@ -1,0 +1,6 @@
+{
+  "type": "urn:undercroft:problem:method-not-allowed",
+  "title": "Method not allowed",
+  "status": 405,
+  "detail": "This route does not take that method."
+}

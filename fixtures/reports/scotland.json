@@ -1,0 +1,210 @@
+{
+  "query": {
+    "postcode": "ZZ3 1ZZ"
+  },
+  "generated_at": "2026-12-11T09:30:01Z",
+  "precision": "POSTCODE_CENTROID_ONLY",
+  "coordinates": {
+    "wgs84": {
+      "latitude": 55.9,
+      "longitude": -3.2
+    },
+    "bng": {
+      "easting": 325000.0,
+      "northing": 670000.0
+    }
+  },
+  "jurisdiction": {
+    "country": "SCOTLAND",
+    "unsupported_sources": [
+      "PLANNING_DATA",
+      "EA_FLOOD_WARNINGS",
+      "EA_FLOOD_RISK",
+      "POLICE_UK",
+      "EPC",
+      "HMLR_PRICE_PAID",
+      "DEPRIVATION",
+      "EA_ENVIRONMENT",
+      "DEFRA_NOISE",
+      "NRW_FLOOD"
+    ],
+    "banner_message": "Coverage in Scotland is limited. Many national datasets used here cover England, or England and Wales, only, so their checks are marked out of jurisdiction. Flood risk comes from SEPA's flood maps. Check planning constraints with the local council, and the energy certificate on the Scottish EPC register."
+  },
+  "summary": {
+    "red": 0,
+    "amber": 0,
+    "info": 0,
+    "clear": 2,
+    "unavailable": 6
+  },
+  "cards": [
+    {
+      "id": "flood.rivers-sea",
+      "category": "FLOOD_RISK",
+      "severity": "CLEAR",
+      "title": "No mapped flood risk from rivers and the sea",
+      "summary": "This postcode's centre is outside every area shown on SEPA's flood maps as at risk of flooding from rivers and the sea. That does not rule flooding out: the maps cover only what the agency has modelled.",
+      "caveats": [
+        "None recorded in national open data; verify with the local council.",
+        "Matched at this postcode's centre, not at the property itself. A postcode can straddle a boundary, so check the property's own address."
+      ],
+      "details": {
+        "layers": [],
+        "risk_band": null
+      },
+      "provenance": {
+        "source_id": "SEPA_FLOOD",
+        "source_dataset": "SEPA flood maps: river and coastal flooding (medium likelihood)",
+        "source_url": "https://www.sepa.org.uk/environment/water/flooding/flood-maps/",
+        "licence": "OGL-UK-3.0",
+        "match_type": "CONTAINED_IN_POLYGON",
+        "retrieved_at": "2026-12-11T09:30:00Z",
+        "cached": false,
+        "stale": false
+      }
+    },
+    {
+      "id": "ground.coal-mining",
+      "category": "GROUND",
+      "severity": "CLEAR",
+      "title": "Coal mining: outside the reporting area",
+      "summary": "No part of the coal mining reporting area (the coalfields where the Coal Authority holds records of coal mining) is within 50 m of this postcode's centre.",
+      "caveats": [
+        "None recorded in national open data; verify with the local council.",
+        "These areas are mapped for planning, not for individual properties. A Coal Authority mining report gives the record for a specific property."
+      ],
+      "details": {
+        "coal_mining_area": false,
+        "high_risk_area": false,
+        "low_risk_area": false,
+        "search_distance_metres": 50
+      },
+      "provenance": {
+        "source_id": "COAL_AUTHORITY",
+        "source_dataset": "Coal Authority Development High Risk Area and Development Low Risk Area (coal mining reporting area)",
+        "source_url": "https://www.gov.uk/government/publications/coal-mining-data-development-high-risk-areas",
+        "licence": "OGL-UK-3.0",
+        "match_type": "PROXIMITY_METRES",
+        "retrieved_at": "2026-12-11T09:30:00Z",
+        "cached": false,
+        "stale": false
+      }
+    },
+    {
+      "id": "crime.street",
+      "category": "NEIGHBOURHOOD",
+      "severity": "UNAVAILABLE",
+      "title": "Crime nearby",
+      "summary": "This source does not cover Scotland, so this check was not made.",
+      "caveats": [],
+      "provenance": {
+        "source_id": "POLICE_UK",
+        "source_dataset": "Street-level crime (data.police.uk)",
+        "source_url": "https://data.police.uk/docs/method/crime-street/",
+        "licence": "OGL-UK-3.0",
+        "cached": false,
+        "stale": false
+      },
+      "unavailable_reason": "OUT_OF_JURISDICTION"
+    },
+    {
+      "id": "epc.certificate",
+      "category": "RUNNING_COSTS",
+      "severity": "UNAVAILABLE",
+      "title": "Energy Performance Certificate",
+      "summary": "This source does not cover Scotland, so this check was not made.",
+      "caveats": [],
+      "provenance": {
+        "source_id": "EPC",
+        "source_dataset": "Energy Performance of Buildings Register (domestic)",
+        "source_url": "https://get-energy-performance-data.communities.gov.uk",
+        "licence": "OGL-UK-3.0",
+        "cached": false,
+        "stale": false
+      },
+      "unavailable_reason": "OUT_OF_JURISDICTION"
+    },
+    {
+      "id": "price-paid.sales",
+      "category": "PRICE_HISTORY",
+      "severity": "UNAVAILABLE",
+      "title": "Sales history",
+      "summary": "This source does not cover Scotland, so this check was not made.",
+      "caveats": [],
+      "provenance": {
+        "source_id": "HMLR_PRICE_PAID",
+        "source_dataset": "Price Paid Data",
+        "source_url": "https://landregistry.data.gov.uk/app/ppd",
+        "licence": "OGL-UK-3.0",
+        "cached": false,
+        "stale": false
+      },
+      "unavailable_reason": "OUT_OF_JURISDICTION"
+    },
+    {
+      "id": "planning.constraints",
+      "category": "RENOVATION_RESTRICTIONS",
+      "severity": "UNAVAILABLE",
+      "title": "Planning constraints",
+      "summary": "This source does not cover Scotland, so this check was not made.",
+      "caveats": [],
+      "provenance": {
+        "source_id": "PLANNING_DATA",
+        "source_dataset": "planning.data.gov.uk entities",
+        "source_url": "https://www.planning.data.gov.uk/",
+        "licence": "OGL-UK-3.0",
+        "cached": false,
+        "stale": false
+      },
+      "unavailable_reason": "OUT_OF_JURISDICTION"
+    },
+    {
+      "id": "flood.zone",
+      "category": "FLOOD_RISK",
+      "severity": "UNAVAILABLE",
+      "title": "Long-term flood risk",
+      "summary": "This source does not cover Scotland, so this check was not made.",
+      "caveats": [],
+      "provenance": {
+        "source_id": "EA_FLOOD_RISK",
+        "source_dataset": "Flood Map for Planning: Flood Zones 2 and 3 (rivers and sea)",
+        "source_url": "https://environment.data.gov.uk/dataset/04532375-a198-476e-985e-0579a0a11b47",
+        "licence": "OGL-UK-3.0",
+        "cached": false,
+        "stale": false
+      },
+      "unavailable_reason": "OUT_OF_JURISDICTION"
+    },
+    {
+      "id": "broadband.coverage",
+      "category": "CONNECTIVITY",
+      "severity": "UNAVAILABLE",
+      "title": "Broadband",
+      "summary": "This service is not set up to use this source, so this check was not made.",
+      "caveats": [],
+      "provenance": {
+        "source_id": "OFCOM_BROADBAND",
+        "source_dataset": "Ofcom Connected Nations fixed broadband coverage (predicted speeds)",
+        "source_url": "https://checker.ofcom.org.uk/en-gb/broadband-coverage",
+        "licence": "Ofcom API terms of use 2025",
+        "cached": false,
+        "stale": false
+      },
+      "unavailable_reason": "NOT_CONFIGURED"
+    }
+  ],
+  "attributions": [
+    {
+      "text": "Contains OS data © Crown copyright and database right 2026. Contains Royal Mail data © Royal Mail copyright and database right 2026. Source: Office for National Statistics licensed under the Open Government Licence v3.0.",
+      "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    },
+    {
+      "text": "Contains SEPA data © Scottish Environment Protection Agency and database right 2026. All rights reserved.",
+      "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    },
+    {
+      "text": "Contains public sector information licensed under the Open Government Licence v3.0. © The Coal Authority.",
+      "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "type": "urn:undercroft:problem:report-expiring",
+  "title": "Report data expiring",
+  "status": 503,
+  "detail": "The report holds data that may be kept for less than an hour more."
+}

@@ -1,0 +1,6 @@
+{
+  "type": "urn:undercroft:problem:geocoder-unavailable",
+  "title": "Postcode lookup unavailable",
+  "status": 503,
+  "detail": "The postcode lookup service is unavailable."
+}

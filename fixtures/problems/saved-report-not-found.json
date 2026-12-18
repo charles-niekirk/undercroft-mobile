@@ -1,0 +1,6 @@
+{
+  "type": "urn:undercroft:problem:saved-report-not-found",
+  "title": "Saved report not found",
+  "status": 404,
+  "detail": "No saved report has this id, or it has expired."
+}
