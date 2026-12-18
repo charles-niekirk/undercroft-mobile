@@ -48,6 +48,6 @@ Plain `text/event-stream` bodies, replayed as they are.
 | `streams/keep-alives.sse` | `summary` | The same, with `:` comment lines before, between and after. |
 | `streams/duplicate-id.sse` | `summary` | `england-centroid`, with `crime.street` sent twice: first `UNAVAILABLE`, then the INFO card the report keeps. |
 | `streams/error-event.sse` | `error` | Three cards, then an `error` event (`internal`). A failed report. |
-| `streams/cut-off.sse` | nothing | Four cards and half a fifth: the connection dropped. A failed report. |
+| `streams/cut-off.sse` | nothing | Four cards and half a fifth: the connection dropped mid-line. The SDK fails with the engine's I/O exception (`EOFException`), not `IncompleteStreamException`, which is for a stream that ends between events. A failed report either way. |
 | `streams/unknown-enum.sse` | `summary` | A card from a newer API: unknown severity, category, source, match type and reason, and an unknown field; the summary has an unknown precision and count. Unknown values decode to `UNRECOGNISED`. |
 | `streams/unknown-event.sse` | `summary` | `progress` events, which this client does not know, between the cards. |
