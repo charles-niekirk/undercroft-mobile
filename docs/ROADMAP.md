@@ -173,7 +173,7 @@ What can run at once. Each wave starts when everything it depends on has merged.
   - Done when: Roborazzi screenshots cover each severity, each unavailable reason, stale,
     both precisions, each `PrecisionFallback`, each nation's banner and attributions (with
     and without the logo), in light and dark.
-- [ ] **1.3 Report stream state** ∥ — `feat/1.3-report-state`
+- [x] **1.3 Report stream state** ∥ — `feat/1.3-report-state`
   - Depends on: 0.4
   - Model: **Opus 5.5** (stream semantics and cancellation are subtle)
   - `ReportRepository.stream(postcode, uprn): Flow<ReportState>`:
