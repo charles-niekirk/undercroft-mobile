@@ -67,8 +67,9 @@ and the contract.
 - **The SDK's warnings** (deprecated `kotlinx.datetime.Instant` in its generated models)
   show in our build output but don't fail it: `allWarningsAsErrors` covers our
   subprojects, not the included build.
-- **CI** checks out with `submodules: true`. On Linux the Kotlin plugin skips the SDK's
-  iOS targets as it skips ours.
+- **CI** checks out with `submodules: true`. On Linux, Kotlin cross-compiles the iOS
+  klibs (the SDK's and ours) but disables linking and the simulator tests, which run on
+  macOS only.
 - **Moving the pin** is its own PR (`build(sdk): bump to <sha>`), which states which API
   changes it brings in.
 
