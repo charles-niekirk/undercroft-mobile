@@ -133,7 +133,7 @@ What can run at once. Each wave starts when everything it depends on has merged.
 
 ## Phase 1 — Core flow
 
-- [ ] **1.1 Settings and secure key storage** — `feat/1.1-settings`
+- [x] **1.1 Settings and secure key storage** — `feat/1.1-settings`
   - Depends on: 0.4
   - Model: **Opus 5.5** (security-sensitive platform code)
   - `SecretStore` expect/actual:

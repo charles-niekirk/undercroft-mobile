@@ -100,6 +100,7 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             implementation(libs.undercroft.client)
+            implementation(libs.androidx.datastore.preferences.core)
         }
         commonTest {
             kotlin.srcDir(generateFixtureSources)

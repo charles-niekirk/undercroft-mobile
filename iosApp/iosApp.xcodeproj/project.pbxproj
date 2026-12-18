@@ -68,6 +68,7 @@
 				4B44A75E2FD10EFE3C97FCF5 /* Compile Kotlin Framework */,
 				297B59D9CE634556D6007C40 /* Sources */,
 				1623B02D10928C8101C1F806 /* Resources */,
+				D3B06A7E5C1F4E2B8A9C0D11 /* Debug Settings Prefill */,
 			);
 			buildRules = (
 			);
@@ -144,6 +145,26 @@
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "if [ \"YES\" = \"$OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED\" ]; then\n  echo \"Skipping Gradle build task invocation due to OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED environment variable set to \\\"YES\\\"\"\n  exit 0\nfi\ncd \"$SRCROOT/..\"\n./gradlew :composeApp:embedAndSignAppleFrameworkForXcode\n";
+		};
+		D3B06A7E5C1F4E2B8A9C0D11 /* Debug Settings Prefill */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(TARGET_BUILD_DIR)/$(INFOPLIST_PATH)",
+			);
+			name = "Debug Settings Prefill";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Debug only: allow plain HTTP to localhost (App Transport Security), and copy\n# undercroft.apiKey from local.properties (gitignored) to prefill Settings.\n# Release builds skip this phase and carry neither.\n[ \"$CONFIGURATION\" = \"Debug\" ] || exit 0\nPLIST=\"$TARGET_BUILD_DIR/$INFOPLIST_PATH\"\nPB=/usr/libexec/PlistBuddy\n$PB -c \"Add :NSAppTransportSecurity dict\" \"$PLIST\" 2>/dev/null || true\n$PB -c \"Add :NSAppTransportSecurity:NSExceptionDomains dict\" \"$PLIST\" 2>/dev/null || true\n$PB -c \"Add :NSAppTransportSecurity:NSExceptionDomains:localhost dict\" \"$PLIST\" 2>/dev/null || true\n$PB -c \"Delete :NSAppTransportSecurity:NSExceptionDomains:localhost:NSExceptionAllowsInsecureHTTPLoads\" \"$PLIST\" 2>/dev/null || true\n$PB -c \"Add :NSAppTransportSecurity:NSExceptionDomains:localhost:NSExceptionAllowsInsecureHTTPLoads bool true\" \"$PLIST\"\n$PB -c \"Delete :UndercroftDebugApiKey\" \"$PLIST\" 2>/dev/null || true\nPROPS=\"$SRCROOT/../local.properties\"\n[ -f \"$PROPS\" ] || exit 0\nKEY=$(sed -n 's/^[[:space:]]*undercroft\\.apiKey[[:space:]]*=//p' \"$PROPS\" | tail -n 1 | tr -d '[:space:]')\n[ -n \"$KEY\" ] || exit 0\n# Never echo the value.\nif ! printf '%s' \"$KEY\" | grep -Eq '^uc_live_[0-9a-f]{12}_[0-9a-f]{64}$'; then\n  echo \"error: undercroft.apiKey in local.properties isn't a well-formed key (uc_live_, 12 lowercase hex digits, an underscore and 64 more).\"\n  exit 1\nfi\n$PB -c \"Add :UndercroftDebugApiKey string $KEY\" \"$PLIST\"\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 
