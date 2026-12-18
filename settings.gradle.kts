@@ -32,3 +32,4 @@ dependencyResolutionManagement {
 
 include(":core")
 include(":designsystem")
+include(":composeApp")
