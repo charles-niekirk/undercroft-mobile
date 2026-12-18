@@ -4,6 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import live.undercroft.app.di.ProvideAppGraph
 import live.undercroft.designsystem.UndercroftTheme
 
 class MainActivity : ComponentActivity() {
@@ -12,8 +13,10 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         val graph = (application as UndercroftApplication).graph
         setContent {
-            UndercroftTheme {
-                TabScaffold(tabRouter = graph.tabRouter)
+            ProvideAppGraph(graph) {
+                UndercroftTheme {
+                    TabScaffold(tabRouter = graph.tabRouter)
+                }
             }
         }
     }

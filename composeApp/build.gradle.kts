@@ -20,6 +20,8 @@ kotlin {
         }
         minSdk = libs.versions.android.minSdk.get().toInt()
         withHostTest {}
+        // Packages the Compose resources (strings) into the app's assets.
+        androidResources { enable = true }
         compilerOptions {
             jvmTarget.set(JvmTarget.JVM_17)
         }
@@ -35,12 +37,21 @@ kotlin {
         commonMain.dependencies {
             api(projects.designsystem)
             implementation(libs.androidx.lifecycle.runtime.compose)
+            implementation(libs.androidx.lifecycle.viewmodel.navigation3)
             implementation(libs.androidx.navigation3.ui)
+            implementation(libs.compose.components.resources)
+            api(libs.metrox.viewmodel.compose)
             implementation(libs.kotlinx.coroutines.core)
             implementation(libs.kotlinx.serialization.core)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
+            implementation(libs.kotlinx.coroutines.test)
+            implementation(libs.turbine)
         }
     }
+}
+
+compose.resources {
+    packageOfResClass = "live.undercroft.app.resources"
 }

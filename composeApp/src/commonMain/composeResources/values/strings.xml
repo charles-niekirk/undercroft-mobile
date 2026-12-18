@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">Settings</string>
+
+    <string name="settings_key_heading">API key</string>
+    <string name="settings_key_intro">Paste the API key you were given. It is kept in this device’s secure storage and sent only to the server below.</string>
+    <string name="settings_key_loading">Reading your saved key…</string>
+    <string name="settings_key_none">No key saved yet. Reports need one.</string>
+    <string name="settings_key_saved">Saved key: %1$s</string>
+    <string name="settings_key_field">API key</string>
+    <string name="settings_key_show">Show</string>
+    <string name="settings_key_hide">Hide</string>
+    <string name="settings_key_invalid_format">That isn’t an Undercroft API key. A key is uc_live_, then 12 hex digits, an underscore and 64 more.</string>
+    <string name="settings_key_save_failed">The key couldn’t be saved on this device. Try again.</string>
+    <string name="settings_key_save">Save key</string>
+    <string name="settings_key_check">Check key</string>
+    <string name="settings_key_remove">Remove key</string>
+
+    <string name="settings_check_checking">Checking…</string>
+    <string name="settings_check_accepted">The server accepted this key.</string>
+    <string name="settings_check_no_key">Save a key first.</string>
+    <string name="settings_check_refused">The server refused this key. Check it was copied in full and is for this server.</string>
+    <plurals name="settings_check_busy">
+        <item quantity="one">The server is busy. Try again in %1$d second.</item>
+        <item quantity="other">The server is busy. Try again in %1$d seconds.</item>
+    </plurals>
+    <string name="settings_check_busy_later">The server is busy. Try again shortly.</string>
+    <string name="settings_check_unreachable">Couldn’t reach the server. Check your connection and the server address.</string>
+    <string name="settings_check_failed_status">The check failed (HTTP %1$d). Try again later.</string>
+    <string name="settings_check_failed">The check failed. Try again later.</string>
+
+    <string name="settings_server_heading">Server</string>
+    <string name="settings_server_field">API base URL</string>
+    <string name="settings_server_save">Save address</string>
+    <string name="settings_server_reset">Use the default</string>
+    <string name="settings_server_not_a_url">Enter a full address starting with https://, with no query, fragment or user name.</string>
+    <string name="settings_server_https_only">This build connects only over HTTPS.</string>
+    <string name="settings_server_cleartext_hosts">Use https://. Plain HTTP is allowed only to %1$s.</string>
+    <string name="settings_server_debug_hint">Debug build: plain HTTP is allowed to %1$s.</string>
+</resources>
