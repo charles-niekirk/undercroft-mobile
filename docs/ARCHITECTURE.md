@@ -64,6 +64,9 @@ and the contract.
   `iosArm64` and `iosSimulatorArm64` klibs, with the Darwin engine.
 - **`core` keeps the SDK as `implementation`.** Its models reach `composeApp` only through
   what `core` exposes; a module that needs them directly adds the dependency itself.
+  `designsystem` does (1.2): its components take the SDK's models (`CatchCard`, `Summary`,
+  `Jurisdiction`, `Attribution`, …), so it declares `api(libs.undercroft.client)`, and
+  `composeApp` gets the models through it.
 - **The SDK's warnings** (deprecated `kotlinx.datetime.Instant` in its generated models)
   show in our build output but don't fail it: `allWarningsAsErrors` covers our
   subprojects, not the included build.
@@ -254,8 +257,9 @@ data class HistoryEntry(
 | `UNAVAILABLE` | Not checked | dashed circle | muted, plus the reason |
 | `UNRECOGNISED` | Unrecognised result | question mark | neutral |
 
-The exact wording is settled in 1.2. The rules are fixed: never colour alone, never a
-tick, no "safe" or "no risk".
+1.2 settled the wording above; it lives in `designsystem`'s `strings.xml`, with the
+unavailable reasons, precision note headings and banner headings. The rules are fixed:
+never colour alone, never a tick, no "safe" or "no risk".
 
 ### Report screen
 
@@ -284,7 +288,9 @@ map.
 ### Strings and accessibility
 
 All user-facing strings are Compose resources from 1.2 onwards, so the app can be
-localised. 5.2 audits semantics, font scaling, contrast and touch targets.
+localised. Each module keeps its own `composeResources/values/strings.xml`
+(`designsystem`'s generated `Res` is internal to it). Text the API sends (titles,
+summaries, caveats, banners, precision notes, attributions) is shown as it comes. 5.2 audits semantics, font scaling, contrast and touch targets.
 
 ## Map (Phase 6)
 
@@ -300,7 +306,7 @@ localised. 5.2 audits semantics, font scaling, contrast and touch targets.
 | Layer | How |
 | --- | --- |
 | `core` | `commonTest` on every target with Ktor `MockEngine`, `fixtures/`, Turbine and an injected `Clock`. |
-| `designsystem` | Roborazzi screenshot tests on the Android host (Robolectric), in light and dark. iOS screenshot testing is experimental in Roborazzi and isn't used. |
+| `designsystem` | Roborazzi screenshot tests on the Android host (Robolectric, native graphics, SDK 36 pinned), in light and dark, from the fixtures; goldens in `designsystem/screenshots/`. `verifyRoborazziAndroidHostTest` checks them and `recordRoborazziAndroidHostTest` rewrites them. iOS screenshot testing is experimental in Roborazzi and isn't used. Logic tests (severity mapping, caveats, the logo loader) run in `commonTest`. |
 | `composeApp` | ViewModel tests in `commonTest`, plus screenshots of whole screens with fake repositories. |
 | Platform code | `SecretStore` round-trip tests. The iOS Keychain may refuse access from the simulator test runner without entitlements; if so, test against a fake and record the gap in the PR. |
 | End to end | By hand, against the live API with your own key, recorded in the PR's test plan. Never automated. |
@@ -343,7 +349,7 @@ Xcode 27). Newer releases are noted where we don't take them.
 | Lifecycle (multiplatform) | `org.jetbrains.androidx.lifecycle` 2.11.0 | `runtime-compose` from 0.2. `viewmodel-compose` and `viewmodel-navigation3` (the nav3 ViewModel decorator, published for iOS) arrive with the first ViewModel. |
 | Metro | 1.6.1 | Supports Kotlin 2.5.0 and iOS. `metrox-viewmodel(-compose)` 1.6.1 is multiplatform. |
 | DataStore | 1.3.0 | `datastore-preferences-core`, multiplatform. Added in 1.1. 1.4.0-alpha01 is out. |
-| Roborazzi | 1.82.0 | Android host only. Added in 1.2. |
+| Roborazzi / Robolectric | 1.82.0 / 4.18.1 | Android host only. Added in 1.2. The tests pin Robolectric's SDK to 36, so goldens don't move with its default. |
 | ktlint / ktlint-gradle / compose-rules | 2.0.0 / 15.0.1 / 0.7.0 | **Coordinates changed:** ktlint 2 is `io.github.ktlint.core` (Pinterest no longer maintains it); compose-rules is `io.nlopez.compose.rules:ktlint`, and 0.7.0 is the first release for ktlint 2. Both target Java 17 bytecode. detekt 2 is still alpha. |
 | Turbine | 1.2.1 | Added with the first Flow test. |
 | maplibre-compose | 0.21.0 or 0.22.x | Chosen in 6.1. |

@@ -1,6 +1,7 @@
 name: CI
 
-# The PR gate. Linux only: compile, lint, and the Android host and common JVM tests.
+# The PR gate. Linux only: compile, lint, the Android host and common JVM tests, and the
+# screenshot tests.
 # The iOS checks run on macOS in ios.yml, which is deliberately not a gate.
 
 on:
@@ -41,5 +42,16 @@ jobs:
       - name: Build, lint and test
         run: ./gradlew build --stacktrace
 
-      # Screenshot tests arrive in 1.2, which adds the Roborazzi task and wires
-      # `./gradlew verifyRoborazziDebug` in here (confirming the task name first).
+      # Roborazzi screenshots (Robolectric, Android host) against the goldens committed in
+      # each module's screenshots/ folder. Record them with recordRoborazziAndroidHostTest.
+      - name: Verify screenshots
+        run: ./gradlew verifyRoborazziAndroidHostTest --stacktrace
+
+      # On a mismatch, Roborazzi writes the actual and _compare images here.
+      - name: Upload screenshot diffs
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: roborazzi-diffs
+          path: "**/build/outputs/roborazzi/"
+          if-no-files-found: ignore

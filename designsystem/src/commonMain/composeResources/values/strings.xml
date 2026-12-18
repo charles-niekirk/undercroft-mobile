@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Every user-facing string in the design system. Wording rules (CLAUDE.md, hard rules):
+  CLEAR is "nothing recorded", never an all-clear, never "safe" or "no risk". UNAVAILABLE is
+  "not checked", never clear. Text the API sends (titles, summaries, caveats, banners,
+  precision notes, attributions) is shown as it comes, never rewritten here.
+-->
+<resources>
+    <!-- Severity labels (ARCHITECTURE.md, "Severity"). -->
+    <string name="severity_red">Serious</string>
+    <string name="severity_amber">Worth checking</string>
+    <string name="severity_info">For information</string>
+    <string name="severity_clear">Nothing recorded</string>
+    <string name="severity_unavailable">Not checked</string>
+    <string name="severity_unrecognised">Unrecognised result</string>
+
+    <!-- Card summary. -->
+    <string name="card_caveats_heading">Caveats</string>
+    <!-- The API's open-data caveat, word for word. Added only if a CLEAR card arrives without it. -->
+    <string name="card_open_data_caveat">None recorded in national open data; verify with the local council.</string>
+    <string name="card_stale">Stale: from an earlier check</string>
+    <string name="card_unrecognised_note">This result is from a newer version of the service. Check it at its source.</string>
+
+    <!-- Unavailable cards: the reason, then what it means. -->
+    <string name="unavailable_reason_upstream_error">The source failed</string>
+    <string name="unavailable_reason_timeout">The source didn't answer in time</string>
+    <string name="unavailable_reason_rate_limited">The source is busy</string>
+    <string name="unavailable_reason_out_of_jurisdiction">Not covered in this country</string>
+    <string name="unavailable_reason_not_configured">Not set up on this service</string>
+    <string name="unavailable_reason_no_property_match">No record for this property</string>
+    <string name="unavailable_reason_unrecognised">Reason not recognised</string>
+    <string name="unavailable_not_clear">Not a clear result: this check says nothing about the property.</string>
+
+    <!-- Precision statement. "This postcode's centre" is the API's wording; never "your home". -->
+    <string name="precision_building_title">Checked at the chosen building</string>
+    <string name="precision_building_body">Matched at the building's own location (its UPRN).</string>
+    <string name="precision_centroid_title">Checked at this postcode's centre</string>
+    <string name="precision_centroid_body">Not at the property itself. A postcode can cover many buildings and straddle boundaries.</string>
+    <string name="precision_unrecognised_title">Precision not recognised</string>
+    <string name="precision_unrecognised_body">Treat these results as matched near the postcode, not at the property itself.</string>
+
+    <!-- Precision note headings, by PrecisionFallback. The API's message follows, unchanged. -->
+    <string name="precision_note_uprn_not_found">The chosen address wasn't found</string>
+    <string name="precision_note_uprn_not_in_postcode">The chosen address isn't in this postcode</string>
+    <string name="precision_note_outside_great_britain">Building points cover Great Britain only</string>
+    <string name="precision_note_uprn_lookup_unavailable">The address lookup was unavailable</string>
+    <string name="precision_note_unrecognised">The chosen address wasn't used</string>
+
+    <!-- Jurisdiction banner headings. The API's banner_message follows, unchanged. -->
+    <string name="jurisdiction_wales">Coverage in Wales</string>
+    <string name="jurisdiction_scotland">Coverage in Scotland</string>
+    <string name="jurisdiction_northern_ireland">Coverage in Northern Ireland</string>
+    <string name="jurisdiction_england">Coverage in England</string>
+    <string name="jurisdiction_unrecognised">Coverage</string>
+    <string name="jurisdiction_fallback_message">Some national datasets don't cover this country. Their checks are marked not checked.</string>
+
+    <!-- Summary counts. -->
+    <string name="summary_count_description">%1$d %2$s</string>
+
+    <!-- Attributions. Their text comes from the API and is shown unmodified. -->
+    <string name="attributions_heading">Data sources</string>
+</resources>

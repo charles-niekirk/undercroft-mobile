@@ -11,7 +11,7 @@ Roadmap: <ID> <title>
 - [ ] ./gradlew build
 - [ ] ./gradlew iosSimulatorArm64Test (run locally: the macOS CI job is not a PR gate)
 - [ ] xcodebuild simulator build (if iosApp changed; command in CLAUDE.md)
-- [ ] ./gradlew verifyRoborazziDebug (if UI changed)
+- [ ] ./gradlew verifyRoborazziAndroidHostTest (if UI changed)
 - [ ] <manual checks, if any>
 
 ## Rules
