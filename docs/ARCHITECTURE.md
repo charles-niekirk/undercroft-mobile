@@ -1,0 +1,309 @@
+# Architecture
+
+How the Undercroft mobile client is put together, and why. [CLAUDE.md](../CLAUDE.md) has
+the hard rules and conventions, and [ROADMAP.md](ROADMAP.md) has the order of work.
+[HANDOFF.md](HANDOFF.md) is the brief this was planned from.
+
+## Decisions
+
+The maintainer made these on 2026-12-17 and 2026-12-18. They set everything below.
+
+| # | Question | Decision |
+| --- | --- | --- |
+| 1 | Who is it for, and how does it authenticate? | **The maintainer and invited testers only.** Each tester gets their own API key from the maintainer and pastes it into Settings. It is kept in the Android Keystore or the iOS Keychain, and never compiled in. No public release is planned (see [Not planned](#not-planned)). |
+| 2 | How does the app get the API client? | **The API repo's Kotlin SDK, with iOS targets added there (API‑A), built from a pinned git submodule with a Gradle composite build.** Publishing to a Maven repository can come later. |
+| 3 | Platforms | **Android and iOS.** Shared code stays in `commonMain`, so desktop stays cheap to add, but it is not planned. |
+| 4 | Map | **MapLibre for Compose, in Phase 6**, with **OpenFreeMap** tiles (keyless; the OpenFreeMap, OpenMapTiles and OpenStreetMap attribution is shown on the map). |
+| 5 | Sharing | **Share as text, no deep links.** Save the report (`POST /v1/reports`) and share the `rpt_` id with the postcode and UPRN. Another app user opens it with "Open saved report". |
+| 6 | History and offline | **Pointer-only history.** No report bodies on the device, so no offline viewing. |
+| 7 | API licence decisions (DATA-LICENCES.md "Before launch") | Not needed for a tester-only app. Any public release would need them first. |
+| 8 | Identity | Repo `charles-niekirk/undercroft-mobile`. App id and bundle id **`live.undercroft.app`**. Kotlin packages under `live.undercroft`. |
+| — | DI and navigation | **Metro** and **Navigation 3** (the maintainer's choice). |
+| — | Top-level navigation | **A tab bar, native on iOS** (SwiftUI `TabView`, so it gets Liquid Glass), Material 3 `NavigationBar` on Android. |
+
+## Modules
+
+```
+undercroft-mobile/
+├── sdk/undercroft/            git submodule → charles-niekirk/undercroft at a pinned commit.
+│                              Only sdks/kotlin is built (includeBuild). Never edited here.
+├── core/                      KMP library (android, iosArm64, iosSimulatorArm64). No Compose.
+├── designsystem/              KMP + Compose: theme, severity visuals, card components.
+├── composeApp/                KMP + Compose: screens, ViewModels, Nav3, Metro graph.
+│                              Builds the iOS framework `ComposeApp`.
+├── androidApp/                com.android.application `live.undercroft.app`.
+├── iosApp/                    Xcode project: SwiftUI shell with a native TabView.
+├── fixtures/                  JSON and SSE fixtures with fictional values, for tests.
+└── gradle/libs.versions.toml  Every version, pinned.
+```
+
+- **Why AGP 9 needs `androidApp`.** With AGP 9, `com.android.application` can't share a
+  module with the Kotlin Multiplatform plugin, and `androidTarget` is deprecated. The
+  shared modules use `com.android.kotlin.multiplatform.library`, and the app is its own
+  module.
+- **Why `core` and `designsystem` are separate.** Parallel PRs in Phase 1 touch different
+  modules. `core` also stays free of Compose, so its tests are fast and run on every
+  target.
+
+### The SDK as a composite build
+
+`settings.gradle.kts` calls `includeBuild("sdk/undercroft/sdks/kotlin")`. The SDK's
+coordinates (`undercroft:undercroft-client`) are substituted by the included build, so
+`core` declares `implementation("undercroft:undercroft-client")` (or a catalog alias) and
+Gradle builds it from source. The SDK generates its models from
+`sdk/undercroft/openapi.json` at build time, so the pinned commit fixes both the client
+and the contract.
+
+- **Kotlin alignment.** The SDK and this build both apply the Kotlin plugin. They must be
+  the same version (2.5.0 today), or Gradle loads two copies of the plugin. Bump Kotlin
+  in the API repo first, then move the submodule.
+- **Android consumes the SDK's `jvm()` variant.** API‑A checks that this resolves for an
+  Android KMP library. If it doesn't, API‑A adds an Android target to the SDK.
+- **CI** checks out with `submodules: true`.
+- **Moving the pin** is its own PR (`build(sdk): bump to <sha>`), which states which API
+  changes it brings in.
+
+## Navigation
+
+Three top-level tabs:
+
+| Tab | Contents | Arrives in |
+| --- | --- | --- |
+| **Search** | Postcode entry and recent searches → address picker → report → card detail | 0.2 (placeholder), 1.4, 2.x, 3.x |
+| **Saved** | History of saved reports, "Open saved report" | 4.2, 4.3 |
+| **Settings** | API key, base URL, data sources, About | 0.2 (placeholder), 1.1, 5.1 |
+
+- **iOS.** A SwiftUI shell owns a native `TabView`. On iOS 26 and later, built with
+  Xcode 26 or later, it gets the Liquid Glass tab bar. Each tab hosts its own
+  `ComposeUIViewController`, exported from `composeApp` (`SearchTabViewController()`
+  and the others). All of them share one Metro graph, created once per process.
+- **Android.** The same per-tab Compose roots sit in a Compose `Scaffold` with a
+  Material 3 `NavigationBar`.
+- **Back stacks.** Each tab has its own Navigation 3 back stack of `@Serializable`
+  `NavKey`s. iOS state saving needs a `SavedStateConfiguration` with the keys registered
+  polymorphically, so each tab keeps a small key registry.
+- **Nav keys carry only** a postcode, a UPRN or a saved-report id. Never address text or
+  report data (rule 8).
+- **Switching tabs from code.** A shared `TabRouter` (a `StateFlow<Tab>` in the graph)
+  handles jumps such as a 401 sending the user to Settings. The Swift shell and the
+  Android scaffold both observe it.
+- **ViewModels** are scoped to their nav entry with the lifecycle ViewModel nav-entry
+  decorator, so popping the report screen clears its ViewModel and cancels its stream.
+- **iOS deployment target:** set in 0.2, iOS 17 or later. Liquid Glass shows on 26 and
+  later, and older systems get the standard tab bar.
+
+## Dependency injection
+
+Metro (compile-time). There is one `@DependencyGraph AppGraph`, created by
+`androidApp`'s `Application` and by the iOS entry point, and shared by every tab.
+
+- Bindings: the `ClientProvider`, repositories, `SecretStore`, DataStores, `Clock`,
+  `TabRouter`.
+- **ViewModels** are injected through Metro's ViewModel integration (metrox). If 0.2
+  finds no multiplatform artifact for it, they come from a small
+  `ViewModelProvider.Factory` backed by the graph. 0.2 records which.
+- **Kotlin coupling.** Metro is a compiler plugin. A Kotlin bump (made in step with the
+  SDK) needs a Metro release that supports the new Kotlin.
+
+## Data layer (`core`)
+
+### Client
+
+- **`ClientProvider`** holds one `UndercroftClient` per (base URL, key). It rebuilds the
+  client when Settings change and closes the old one. It exposes `StateFlow<ClientState>`
+  (`NoKey`, `Ready`).
+- **Ktor plugins:** no `Logging` that could print headers, and no `HttpCache`. Report
+  bodies must never be cached.
+- **Calls go only through the SDK's hand-written API:** `streamReport`, `reports.*` with
+  `bodyOrThrow()`, and `UndercroftException`. Never `reports.reportStream`.
+
+### Report stream state
+
+`ReportRepository.stream(postcode, uprn): Flow<ReportState>`
+
+```
+Streaming(cardsById: LinkedHashMap<String, CatchCard>)   // cards replace by id
+   ├─ summary arrives  → Complete(summary, cards ordered by summary.cardIds)
+   └─ anything else    → Failed(UiError)                   // cards discarded
+```
+
+- **What counts as failure.** Anything but a `summary` ends in `Failed`:
+  `UndercroftException` (a refusal before the stream, or an `error` event),
+  `IncompleteStreamException`, `SseLimitException`, `UnexpectedResponseException`, or the
+  engine's I/O exception for a dropped connection. A partial set of cards is not a
+  report, and a missing card is not a clear one.
+- **While streaming,** the UI groups cards by category and marks the report "in
+  progress". Ordering by `card_ids` (RED first) happens when the summary lands.
+- **Cancellation.** Collection runs in the report ViewModel's scope. Leaving the screen
+  cancels the request, and the server stops the report's work.
+
+### Errors
+
+`UiError` maps a problem `slug` to user-facing text and an action. Code branches on the
+slug, never the title.
+
+| Slug(s) | Shown as | Action |
+| --- | --- | --- |
+| `invalid-postcode`, `postcode-not-found`, `unsupported-territory`, `invalid-uprn` | A message on the postcode field | Edit |
+| `unauthorized` | "Your API key was refused" | Go to Settings |
+| `rate-limited`, `overloaded`, `not-ready`, `geocoder-unavailable`, `report-expiring`, `saved-report-limit` | A message with a countdown from `retryAfterSeconds` | Retry, enabled when the countdown ends |
+| `saved-report-not-found` | "This saved report has expired, or never existed" | — |
+| `timeout`, `internal`, others, network errors | A generic failure | Retry |
+
+There are no automatic retry loops.
+
+### Secrets and settings
+
+- **`SecretStore` (expect/actual)** holds only the API key.
+  - **Android:** an AES-256-GCM key in Android Keystore (no user authentication) encrypts
+    the API key, and the ciphertext and IV go in a DataStore file. `androidx.security-crypto`
+    is deprecated and not used.
+  - **iOS:** Keychain, `kSecClassGenericPassword`,
+    `kSecAttrAccessibleWhenUnlockedThisDeviceOnly`.
+  - KSafe is the fallback if the hand-written version proves troublesome.
+- **Android backup** excludes the secret store and the history file
+  (`dataExtractionRules` and `fullBackupContent`). A restored ciphertext could not be
+  decrypted anyway.
+- **Key format** is checked as `uc_live_<12 hex>_<64 hex>` before saving. "Check key"
+  calls `GET /v1/sources`, which needs a key.
+- **Settings DataStore:** the base URL. The default is `https://api.undercroft.live`.
+  Plain HTTP is allowed only to `localhost` and `10.0.2.2`, and only in debug builds
+  (Android network security config, iOS ATS exception in the Debug configuration).
+- **Debug prefill.** Debug builds may prefill the key from `local.properties`
+  (`undercroft.apiKey`) through a generated debug-only source set. Release builds never
+  read it.
+
+### History and retention
+
+There is one DataStore file of `HistoryEntry`:
+
+```kotlin
+data class HistoryEntry(
+    val postcode: String,
+    val uprn: String?,              // a string, never Long
+    val label: String,              // postcode + UPRN, or a name the user typed; never EPC address text
+    val savedReportId: String?,     // rpt_…
+    val expiresAt: Instant?,        // from the saved report
+    val lastViewedAt: Instant,
+)
+```
+
+- Saved entries are dropped at `expiresAt`. Unsaved entries are dropped 30 days after
+  `lastViewedAt`. There are at most 50 entries, the oldest dropped first.
+- Entries are purged on app start and on every read, against an injected `Clock`.
+- Opening an entry refetches: a saved id → `GET /v1/reports/{id}`; otherwise a fresh
+  stream.
+
+## UI (`designsystem`, `composeApp`)
+
+### Severity
+
+| Severity | Label | Icon | Colour |
+| --- | --- | --- | --- |
+| `RED` | Serious | filled warning | red |
+| `AMBER` | Worth checking | outlined warning | amber |
+| `INFO` | For information | info | neutral blue |
+| `CLEAR` | Nothing recorded | outlined circle (never a tick) | neutral grey, never green |
+| `UNAVAILABLE` | Not checked | dashed circle | muted, plus the reason |
+| `UNRECOGNISED` | Unrecognised result | question mark | neutral |
+
+The exact wording is settled in 1.2. The rules are fixed: never colour alone, never a
+tick, no "safe" or "no risk".
+
+### Report screen
+
+- Header: the postcode (and building, if one was chosen in this session), the precision
+  statement, and `precision_note` when present.
+- The jurisdiction banner, then summary counts (red, amber, info, clear, and unavailable
+  apart).
+- Cards, each with its severity, title, summary and caveats.
+- Attributions as a footer on the same screen.
+- **The Ofcom logo** is fetched with Ktor from the attribution's URL and drawn with
+  `decodeToImageBitmap`. If the fetch fails, the attribution text is shown instead.
+  Coil isn't used: it needs a newer compileSdk, and one image doesn't justify it.
+
+### Card detail
+
+Card detail shows caveats, then provenance:
+
+- match type in words, distance, source, dataset with a link, licence;
+- retrieved at and data as of;
+- cached, and stale (prominent).
+
+Phase 3 adds per-card-id renderers for `details`, with a generic key/value renderer as
+the fallback for unknown ids or shapes. From Phase 6 it shows the card's `geometry` on a
+map.
+
+### Strings and accessibility
+
+All user-facing strings are Compose resources from 1.2 onwards, so the app can be
+localised. 5.2 audits semantics, font scaling, contrast and touch targets.
+
+## Map (Phase 6)
+
+- **Library:** maplibre-compose, which is pre-1.0. 6.1 chooses the version and records why:
+  - 0.22.0 replaced MapLibre Native with an experimental Rust renderer.
+  - 0.21.0 uses MapLibre Native, but is built on Kotlin 2.4.21.
+- **Tiles:** OpenFreeMap's style URL. No key is needed. Map attribution is always visible.
+- **Drawing:** the report's point, and each card's `geometry` (GeoJSON, WGS84), styled
+  by severity and never by colour alone (outline pattern and icon).
+
+## Testing
+
+| Layer | How |
+| --- | --- |
+| `core` | `commonTest` on every target with Ktor `MockEngine`, `fixtures/`, Turbine and an injected `Clock`. |
+| `designsystem` | Roborazzi screenshot tests on the Android host (Robolectric), in light and dark. iOS screenshot testing is experimental in Roborazzi and isn't used. |
+| `composeApp` | ViewModel tests in `commonTest`, plus screenshots of whole screens with fake repositories. |
+| Platform code | `SecretStore` round-trip tests. The iOS Keychain may refuse access from the simulator test runner without entitlements; if so, test against a fake and record the gap in the PR. |
+| End to end | By hand, against the live API with your own key, recorded in the PR's test plan. Never automated. |
+
+Fixtures are fictional: `ZZ1 1ZZ`-style postcodes and 9-prefixed UPRNs. SSE fixtures are
+plain text files replayed through `MockEngine` with `Content-Type: text/event-stream`.
+
+## Versions
+
+Verified on the web on 2026-12-17. 0.2 checks them again before pinning, and records any
+change here.
+
+| Piece | Version | Notes |
+| --- | --- | --- |
+| Kotlin | 2.5.0 | Latest stable. Equals the SDK's pin. |
+| Ktor | 3.6.2 | The SDK's pin. 3.6.3 is out; bump it with the SDK. |
+| kotlinx.serialization / coroutines / datetime | 1.13.0 / 1.11.0 / 0.8.0 | The SDK's pins. |
+| Compose Multiplatform | 1.13.0 | Compiler plugin `org.jetbrains.kotlin.plugin.compose` 2.5.0. |
+| Android Gradle Plugin | 9.4.1 | The newest AGP that Kotlin 2.5.0 is tested with. AGP 9.5.3 exists but is untested with it. |
+| Gradle | 9.8.1 | The newest Gradle that Kotlin 2.5.0 is tested with (9.9.4 exists). |
+| compileSdk / targetSdk | 37 | 0.2 confirms AGP 9.4.1 accepts it. |
+| Navigation 3 (multiplatform) | `org.jetbrains.androidx.navigation3:navigation3-ui` 1.2.0 | |
+| Lifecycle (multiplatform) | `org.jetbrains.androidx.lifecycle` 2.11.0 | `viewmodel-compose`, `runtime-compose`, and the nav3 ViewModel decorator if published (0.2 checks). |
+| Metro | 1.6.1 | Supports Kotlin 2.5.0 and iOS. |
+| DataStore | 1.3.0 | `datastore-preferences-core`, multiplatform. |
+| Roborazzi | 1.82.0 | Android host only. |
+| ktlint / ktlint-gradle / compose-rules | 2.0.0 / 15.0.1 / 0.7.0 | 0.2 confirms. detekt 2 is still alpha. |
+| Turbine | 1.2.1 | |
+| maplibre-compose | 0.21.0 or 0.22.x | Chosen in 6.1. |
+| Xcode | 27 | Kotlin 2.5.0's tested Xcode. GitHub's `macos-latest` ships 26.x, so 0.3 pins an image that has 27. |
+
+## Work in the API repo
+
+This repo never edits the API repo. What the client needs from it is done there, under
+its own CLAUDE.md, and this repo then pins the result.
+
+- **API‑A: Kotlin SDK iOS targets** (needed before 0.4). Add `iosArm64()` and
+  `iosSimulatorArm64()` (no `iosX64`) and `ktor-client-darwin` in `iosMain`, with a macOS
+  CI job running `iosSimulatorArm64Test`. Check that an Android KMP consumer resolves the
+  `jvm()` variant. Update the README's "Targets".
+
+## Not planned
+
+- **A public release.** A key shipped in an app is public, and one key's rate limit
+  would be shared by every install. A public app would first need, in the API repo:
+  - per-install keys issued behind Play Integrity and App Attest, with per-install limits,
+    or a backend-for-frontend that holds the key;
+  - the eight owner decisions in the API's DATA-LICENCES.md "Before launch";
+  - a privacy notice for EPC personal data.
+- **Deep links** (App Links, Universal Links). They need `.well-known` files served from
+  a domain, which is a deploy change in the API repo.
+- **Offline report viewing.** It conflicts with the retention rules.
+- **Desktop and web targets.**

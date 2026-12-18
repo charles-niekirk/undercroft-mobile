@@ -1,0 +1,50 @@
+# Gradle
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+.kotlin/
+
+# Local config and secrets (dev API keys live here or are entered at runtime)
+local.properties
+*.keystore
+*.jks
+keystore.properties
+.env
+.env.*
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.fleet/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Kotlin/Native and Xcode build output
+iosApp/build/
+xcuserdata/
+DerivedData/
+*.xcuserstate
+*.xcscmblueprint
+iosApp/Pods/
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Android build output
+*.apk
+*.aab
+*.ap_
+*.dex
+/androidApp/release/
+
+# Screenshot test output (golden images under src/*/screenshots stay committed)
+**/build/outputs/roborazzi/
+
+# OS / editors
+.DS_Store
+*.swp
+
+# Claude Code local settings
+.claude/settings.local.json
