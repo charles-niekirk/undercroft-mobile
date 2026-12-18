@@ -13,4 +13,22 @@
     <string name="severity_clear">Nothing recorded</string>
     <string name="severity_unavailable">Not checked</string>
     <string name="severity_unrecognised">Unrecognised result</string>
+
+    <!-- Card summary. -->
+    <string name="card_caveats_heading">Caveats</string>
+    <!-- The API's open-data caveat, word for word. Added only if a CLEAR card arrives without it. -->
+    <string name="card_open_data_caveat">None recorded in national open data; verify with the local council.</string>
+    <string name="card_stale">Stale: from an earlier check</string>
+    <string name="card_unrecognised_note">This result is from a newer version of the service. Check it at its source.</string>
+
+    <!-- Unavailable cards: the reason, then what it means. -->
+    <string name="unavailable_reason_upstream_error">The source failed</string>
+    <string name="unavailable_reason_timeout">The source didn't answer in time</string>
+    <string name="unavailable_reason_rate_limited">The source is busy</string>
+    <string name="unavailable_reason_out_of_jurisdiction">Not covered in this country</string>
+    <string name="unavailable_reason_not_configured">Not set up on this service</string>
+    <string name="unavailable_reason_no_property_match">No record for this property</string>
+    <string name="unavailable_reason_unrecognised">Reason not recognised</string>
+    <string name="unavailable_not_clear">Not a clear result: this check says nothing about the property.</string>
+
 </resources>
