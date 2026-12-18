@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Every user-facing string in the design system. Wording rules (CLAUDE.md, hard rules):
+  CLEAR is "nothing recorded", never an all-clear, never "safe" or "no risk". UNAVAILABLE is
+  "not checked", never clear. Text the API sends (titles, summaries, caveats, banners,
+  precision notes, attributions) is shown as it comes, never rewritten here.
+-->
+<resources>
+    <!-- Severity labels (ARCHITECTURE.md, "Severity"). -->
+    <string name="severity_red">Serious</string>
+    <string name="severity_amber">Worth checking</string>
+    <string name="severity_info">For information</string>
+    <string name="severity_clear">Nothing recorded</string>
+    <string name="severity_unavailable">Not checked</string>
+    <string name="severity_unrecognised">Unrecognised result</string>
+</resources>
