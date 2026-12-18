@@ -14,8 +14,10 @@ compose-multiplatform = "1.13.0"
 androidx-activity = "1.13.0"
 androidx-lifecycle = "2.11.0"
 androidx-navigation3 = "1.2.0"
+ktor = "3.6.2"
 kotlinx-serialization = "1.13.0"
 kotlinx-coroutines = "1.11.0"
+kotlinx-datetime = "0.8.0"
 metro = "1.6.1"
 ktlint-cli = "2.0.0"
 ktlint-gradle = "15.0.1"
@@ -25,6 +27,12 @@ compose-rules = "0.7.0"
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
 kotlinx-serialization-core = { module = "org.jetbrains.kotlinx:kotlinx-serialization-core", version.ref = "kotlinx-serialization" }
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinx-coroutines" }
+kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "kotlinx-coroutines" }
+ktor-client-mock = { module = "io.ktor:ktor-client-mock", version.ref = "ktor" }
+
+# The SDK, from the included build sdk/undercroft/sdks/kotlin. No version: the submodule
+# pin decides it.
+undercroft-client = { module = "undercroft:undercroft-client" }
 
 compose-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "compose-multiplatform" }
 compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "compose-multiplatform" }

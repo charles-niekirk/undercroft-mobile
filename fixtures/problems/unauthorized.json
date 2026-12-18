@@ -1,0 +1,6 @@
+{
+  "type": "urn:undercroft:problem:unauthorized",
+  "title": "Unauthorized",
+  "status": 401,
+  "detail": "A valid API key is required."
+}

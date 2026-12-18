@@ -1,0 +1,6 @@
+{
+  "type": "urn:undercroft:problem:rate-limited",
+  "title": "Too many requests",
+  "status": 429,
+  "detail": "This API key's rate limit is used up. Retry after 30 seconds."
+}

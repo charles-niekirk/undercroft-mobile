@@ -56,10 +56,20 @@ and the contract.
 
 - **Kotlin alignment.** The SDK and this build both apply the Kotlin plugin. They must be
   the same version (2.5.0 today), or Gradle loads two copies of the plugin. Bump Kotlin
-  in the API repo first, then move the submodule.
-- **Android consumes the SDK's `jvm()` variant.** API‑A checks that this resolves for an
-  Android KMP library. If it doesn't, API‑A adds an Android target to the SDK.
-- **CI** checks out with `submodules: true`.
+  in the API repo first, then move the submodule. `settings.gradle.kts` enforces it: the
+  build stops if the catalog's `kotlin`, `ktor`, `kotlinx-serialization`,
+  `kotlinx-coroutines` or `kotlinx-datetime` differs from the SDK's catalog.
+- **Android consumes the SDK's `jvm()` variant** (and so its OkHttp engine). 0.4
+  confirmed this resolves for `core`, an Android KMP library; iOS gets the SDK's
+  `iosArm64` and `iosSimulatorArm64` klibs, with the Darwin engine.
+- **`core` keeps the SDK as `implementation`.** Its models reach `composeApp` only through
+  what `core` exposes; a module that needs them directly adds the dependency itself.
+- **The SDK's warnings** (deprecated `kotlinx.datetime.Instant` in its generated models)
+  show in our build output but don't fail it: `allWarningsAsErrors` covers our
+  subprojects, not the included build.
+- **CI** checks out with `submodules: true`. On Linux, Kotlin cross-compiles the iOS
+  klibs (the SDK's and ours) but disables linking and the simulator tests, which run on
+  macOS only.
 - **Moving the pin** is its own PR (`build(sdk): bump to <sha>`), which states which API
   changes it brings in.
 
@@ -279,8 +289,22 @@ localised. 5.2 audits semantics, font scaling, contrast and touch targets.
 | Platform code | `SecretStore` round-trip tests. The iOS Keychain may refuse access from the simulator test runner without entitlements; if so, test against a fake and record the gap in the PR. |
 | End to end | By hand, against the live API with your own key, recorded in the PR's test plan. Never automated. |
 
-Fixtures are fictional: `ZZ1 1ZZ`-style postcodes and 9-prefixed UPRNs. SSE fixtures are
-plain text files replayed through `MockEngine` with `Content-Type: text/event-stream`.
+Fixtures are fictional: `ZZ1 1ZZ`-style postcodes and 9-prefixed UPRNs.
+[fixtures/README.md](../fixtures/README.md) lists them. SSE fixtures are plain text files
+replayed through `MockEngine` with `Content-Type: text/event-stream`.
+
+- **Reading them on every target.** `core`'s `generateFixtureSources` task embeds
+  `fixtures/` in `commonTest` as Kotlin strings (`FixtureFiles`), so the same tests run on
+  the Android host and the iOS simulator with no file access. The kit lives in `core`'s
+  `commonTest`, so only `core`'s tests see it; `composeApp`'s tests use fake repositories.
+- **`FixtureApi`** (`core` `commonTest`, `live.undercroft.core.testing`) is a fake API: a
+  `MockEngine` that serves the fixtures by method, path and query, answers `unauthorized`
+  without `Fixtures.API_KEY` and `route-not-found` for anything else, and records requests.
+  Tests add or override routes (`stream(…, Fixtures.Streams.CUT_OFF)`,
+  `problem(…, "rate-limited", retryAfterSeconds = 30)`) and call `client()`.
+- **`FixtureDecodeTest`** decodes every fixture through the SDK and checks it keeps the
+  API's contract (summary counts, card order, CLEAR caveat, reasons only on UNAVAILABLE).
+  A new fixture fails it until it has a case there.
 
 ## Versions
 

@@ -1,0 +1,6 @@
+{
+  "type": "urn:undercroft:problem:invalid-postcode",
+  "title": "Invalid postcode",
+  "status": 422,
+  "detail": "ZZ1 is not a valid UK postcode."
+}

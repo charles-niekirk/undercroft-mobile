@@ -1,0 +1,6 @@
+{
+  "type": "urn:undercroft:problem:invalid-uprn",
+  "title": "Invalid UPRN",
+  "status": 422,
+  "detail": "abc is not a valid UPRN."
+}

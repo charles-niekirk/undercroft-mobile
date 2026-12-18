@@ -1,0 +1,5 @@
+{
+  "type": "urn:undercroft:problem:internal",
+  "title": "Internal server error",
+  "status": 500
+}

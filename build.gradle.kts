@@ -20,8 +20,13 @@ val composeRulesKtlint = libs.compose.rules.ktlint
 subprojects {
     apply(plugin = "org.jlleitschuh.gradle.ktlint")
 
+    // Generated sources (core's embedded fixtures) are not linted.
+    val buildDirectory = layout.buildDirectory.get().asFile
     extensions.configure<KtlintExtension> {
         version.set(ktlintVersion)
+        filter {
+            exclude { it.file.startsWith(buildDirectory) }
+        }
     }
     dependencies {
         "ktlintRuleset"(composeRulesKtlint)

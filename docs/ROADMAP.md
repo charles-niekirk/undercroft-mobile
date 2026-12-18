@@ -43,7 +43,7 @@ What can run at once. Each wave starts when everything it depends on has merged.
 
 ## Prerequisite in the API repo
 
-- [ ] **API‑A Kotlin SDK iOS targets** — in `charles-niekirk/undercroft`, branch
+- [x] **API‑A Kotlin SDK iOS targets** — in `charles-niekirk/undercroft`, branch
   `feat/sdk-ios-targets` (that PR adds itself to the API repo's roadmap)
   - Depends on: nothing
   - Model: **Sonnet 5.5** (a build-file change and one CI job)
@@ -111,7 +111,7 @@ What can run at once. Each wave starts when everything it depends on has merged.
     templates: bug, and rule breach (a card shown in a way that breaks a hard rule).
   - Done when: the Linux job is green on the PR. The macOS workflow is triggered once from
     the branch; it isn't required to pass.
-- [ ] **0.4 SDK wiring and fixtures** ∥ — `build/0.4-sdk`
+- [x] **0.4 SDK wiring and fixtures** ∥ — `build/0.4-sdk`
   - Depends on: 0.2, API‑A
   - Model: **Opus 5.5** (a composite build across repos, and fixtures every later test uses)
   - Submodule `sdk/undercroft` pinned to API‑A's merge commit on the API repo's `main`.

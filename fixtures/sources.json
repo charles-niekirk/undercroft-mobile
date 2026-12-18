@@ -1,0 +1,119 @@
+{
+  "sources": [
+    {
+      "id": "POSTCODES_IO",
+      "name": "postcodes.io",
+      "coverage": [
+        "ENGLAND",
+        "WALES",
+        "SCOTLAND",
+        "NORTHERN_IRELAND"
+      ],
+      "ttl_seconds": 2592000,
+      "licence": "OGL-UK-3.0",
+      "url": "https://postcodes.io/",
+      "attributions": [
+        {
+          "text": "Contains OS data © Crown copyright and database right 2026. Contains Royal Mail data © Royal Mail copyright and database right 2026. Source: Office for National Statistics licensed under the Open Government Licence v3.0.",
+          "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+        }
+      ],
+      "circuit": "CLOSED"
+    },
+    {
+      "id": "EA_FLOOD_RISK",
+      "name": "Environment Agency flood risk",
+      "coverage": [
+        "ENGLAND"
+      ],
+      "ttl_seconds": 2592000,
+      "licence": "OGL-UK-3.0",
+      "url": "https://environment.data.gov.uk/",
+      "attributions": [
+        {
+          "text": "© Environment Agency copyright and/or database right 2025. All rights reserved.",
+          "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+        }
+      ],
+      "circuit": "HALF_OPEN"
+    },
+    {
+      "id": "DEFRA_NOISE",
+      "name": "Defra noise mapping",
+      "coverage": [
+        "ENGLAND"
+      ],
+      "ttl_seconds": 7776000,
+      "licence": "OGL-UK-3.0",
+      "url": "https://www.gov.uk/government/publications/strategic-noise-mapping-2022",
+      "attributions": [
+        {
+          "text": "© Department for Environment, Food & Rural Affairs copyright and/or database right 2023. All rights reserved.",
+          "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+        }
+      ],
+      "circuit": "CLOSED"
+    },
+    {
+      "id": "POLICE_UK",
+      "name": "data.police.uk",
+      "coverage": [
+        "ENGLAND",
+        "WALES",
+        "NORTHERN_IRELAND"
+      ],
+      "ttl_seconds": 86400,
+      "licence": "OGL-UK-3.0",
+      "url": "https://data.police.uk/",
+      "attributions": [
+        {
+          "text": "Contains public sector information from data.police.uk licensed under the Open Government Licence v3.0.",
+          "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+        }
+      ],
+      "circuit": "OPEN"
+    },
+    {
+      "id": "OFCOM_BROADBAND",
+      "name": "Ofcom broadband coverage",
+      "coverage": [
+        "ENGLAND",
+        "WALES",
+        "SCOTLAND",
+        "NORTHERN_IRELAND"
+      ],
+      "ttl_seconds": 1209600,
+      "licence": "Ofcom API terms of use 2025",
+      "url": "https://checker.ofcom.org.uk/en-gb/broadband-coverage",
+      "attributions": [
+        {
+          "text": "Powered by Ofcom API",
+          "url": "https://www.ofcom.org.uk/siteassets/resources/images/illustrations/logos/powered-by-ofcom-api.png"
+        },
+        {
+          "text": "The data displayed on broadband coverage availability uses source data from Ofcom. The predicted speeds provided in the API data are provided by the leading UK ISPs. We understand that Ofcom did not receive data for every premise in the UK and that Ofcom continue to work with industry to fill in the gaps. If no predictions are shown for your address this does not necessarily mean broadband is not available and we suggest that you check availability on the ISP websites. For further information about the Ofcom APIs read their FAQs.",
+          "url": "https://www.ofcom.org.uk/__data/assets/pdf_file/0012/130215/API-FAQs.pdf"
+        }
+      ],
+      "circuit": "CLOSED"
+    },
+    {
+      "id": "RADON",
+      "name": "BGS/UKHSA radon atlas",
+      "coverage": [
+        "ENGLAND",
+        "WALES",
+        "SCOTLAND"
+      ],
+      "ttl_seconds": 31536000,
+      "licence": "OGL-UK-3.0",
+      "url": "https://www.bgs.ac.uk/datasets/radon-data-indicative-atlas-of-radon/",
+      "attributions": [
+        {
+          "text": "Contains OS data © Crown copyright and database right 2026",
+          "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+        }
+      ]
+    }
+  ]
+}

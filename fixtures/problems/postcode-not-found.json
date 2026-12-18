@@ -1,0 +1,6 @@
+{
+  "type": "urn:undercroft:problem:postcode-not-found",
+  "title": "Postcode not found",
+  "status": 404,
+  "detail": "Postcode ZZ9 9ZZ was not found."
+}

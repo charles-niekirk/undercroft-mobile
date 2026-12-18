@@ -36,8 +36,8 @@ jobs:
         with:
           cache-read-only: ${{ github.ref != 'refs/heads/main' }}
 
-      # On Linux the Kotlin plugin disables the iOS targets, so `build` skips Kotlin/Native
-      # compilation and the iOS tests. Those run in ios.yml.
+      # On Linux, Kotlin cross-compiles the iOS klibs (ours and the SDK's) but disables
+      # linking and the iOS simulator tests. Those run in ios.yml.
       - name: Build, lint and test
         run: ./gradlew build --stacktrace
 

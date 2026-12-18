@@ -1,0 +1,6 @@
+{
+  "type": "urn:undercroft:problem:invalid-body",
+  "title": "Invalid request body",
+  "status": 400,
+  "detail": "The body must be a JSON object with a postcode."
+}

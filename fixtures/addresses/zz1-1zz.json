@@ -1,0 +1,119 @@
+{
+  "postcode": "ZZ1 1ZZ",
+  "country": "ENGLAND",
+  "centre": {
+    "wgs84": {
+      "latitude": 51.5,
+      "longitude": -1.5
+    }
+  },
+  "addresses": [
+    {
+      "uprn": "900000000001",
+      "address": [
+        "Flat 1",
+        "1 Example Street",
+        "Testtown"
+      ],
+      "energy_band": "C",
+      "uprn_confidence": "ASSESSOR",
+      "coordinates": {
+        "wgs84": {
+          "latitude": 51.50004,
+          "longitude": -1.50002
+        }
+      },
+      "precision": "BUILDING_UPRN"
+    },
+    {
+      "uprn": "900000000002",
+      "address": [
+        "Flat 2",
+        "1 Example Street",
+        "Testtown"
+      ],
+      "energy_band": "D",
+      "uprn_confidence": "LOWER",
+      "coordinates": {
+        "wgs84": {
+          "latitude": 51.50004,
+          "longitude": -1.50002
+        }
+      },
+      "precision": "BUILDING_UPRN"
+    },
+    {
+      "uprn": "900000000003",
+      "address": [
+        "3 Example Street",
+        "Testtown"
+      ],
+      "energy_band": "E",
+      "uprn_confidence": "UNKNOWN",
+      "coordinates": {
+        "wgs84": {
+          "latitude": 51.50011,
+          "longitude": -1.50019
+        }
+      },
+      "precision": "BUILDING_UPRN"
+    },
+    {
+      "address": [
+        "Flat 4",
+        "1 Example Street",
+        "Testtown"
+      ],
+      "energy_band": "B",
+      "precision": "POSTCODE_CENTROID_ONLY"
+    },
+    {
+      "uprn": "900000000004",
+      "coordinates": {
+        "wgs84": {
+          "latitude": 51.49991,
+          "longitude": -1.49987
+        }
+      },
+      "precision": "BUILDING_UPRN"
+    },
+    {
+      "uprn": "900000000005",
+      "precision": "POSTCODE_CENTROID_ONLY"
+    }
+  ],
+  "sources": [
+    {
+      "source": "EPC",
+      "skipped": 1,
+      "uprn_confidence_unchecked": {
+        "failed": 0,
+        "rate_limited": 1,
+        "out_of_time": 0,
+        "over_limit": 0
+      }
+    },
+    {
+      "source": "ONSUD"
+    }
+  ],
+  "attributions": [
+    {
+      "text": "Contains OS data © Crown copyright and database right 2026; Source: Office for National Statistics licensed under the Open Government Licence v.3.0",
+      "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    },
+    {
+      "text": "Contains OS data © Crown copyright and database right 2026",
+      "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    },
+    {
+      "text": "Address data (address lines and postcode) is processed against Ordnance Survey's AddressBase Premium product, which incorporates Royal Mail's PAF database. MHCLG has published it with the consent of Ordnance Survey and Royal Mail Group Limited, who reserve all their respective copyright, database rights, trademarks and other intellectual property rights. Its use is permitted solely for purposes related to the energy performance of buildings.",
+      "url": "https://get-energy-performance-data.communities.gov.uk/guidance/licensing-restrictions"
+    }
+  ],
+  "address_notice": {
+    "title": "Ordnance Survey and Royal Mail Copyright and Database Right Notice",
+    "text": "This data contains address data (address 1, address 2, address 3, postcode – processed against Ordnance Survey’s Address Base Premium product, which incorporates Royal Mail’s PAF® database (Address Data). MHCLG has published the address data with the consent of Ordnance Survey and Royal Mail Group Limited; Ordnance Survey and Royal Mail Group Limited reserve all their respective copyright, database rights, trademarks and other intellectual property rights. Ordnance Survey and Royal Mail Group Limited permit the use of ‘address data’ solely for specific purposes related to the energy performance of buildings which are as follows:\n- The effective management of properties in the private or public sector with a view to promoting energy efficiency (through consideration of factors such as patterns of use, maintenance, repairs, improvements and upgrades of building structure or energy using systems).\n- Research to provide data, analysis and statistics intended to improve the understanding of energy efficiency of buildings or to facilitate innovation and improvement in use, design, materials and equipment to this end.\n- Research into the effectiveness or impact of energy efficiency improvements including those delivered through Government or other energy improvement programmes.\n- Promoting and marketing energy efficiency improvements that may be made through a government energy efficiency programme or initiative.\n- Promotion and better understanding of the current energy efficiency of buildings and potential improvement in the building sale or rental markets and/or by building occupiers or users.\n- To enable enforcement authorities to carry out enforcement duties as required by the Energy Performance of Buildings Regulations (England and Wales) 2012 (SI 2012/3118).\n- By local authorities in the exercise of their duties under section 91 of the Building Act 1984, or an approved inspector for the purposes of the inspector’s functions under Part 2 of the Building Act 1984.\n- For the prevention or detection of crime, the apprehension or prosecution of alleged offenders, any proceedings in a court or tribunal or complying with an order or a court or a tribunal.\nIn addition to the purposes set out above there are certain exceptions to copyright which permit you to use copyrighted material for specific and limited purposes. These include non-commercial research and private study, subject to compliance with certain conditions. Further information about these exceptions can be found here.\nWhere you publish or otherwise share address data with any other person for any of the purposes permitted under this copyright and database right notice, you must include a copy of this copyright and database right notice with the data.\nAny use of address data which is not specified in this notice or covered by one of the copyright exceptions requires an appropriate licence from Ordnance Survey. You can contact Ordnance Survey at PricingLicensing@os.uk and/or Royal Mail Group Limited (address.management@royalmail.com).\nBy using address data on this website, you will be taken to agree to the terms set out in this copyright and database right notice. Failure to comply with this copyright and database right notice may lead to Ordnance Survey and/or Royal Mail Group Limited taking legal action against you.",
+    "url": "https://get-energy-performance-data.communities.gov.uk/guidance/licensing-restrictions"
+  }
+}
