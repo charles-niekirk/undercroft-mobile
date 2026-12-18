@@ -1,0 +1,59 @@
+name: Rule breach
+description: A card or screen is shown in a way that breaks a hard rule in CLAUDE.md.
+labels: [rule-breach]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this when the app shows a Catch Card, a report or an address list in a way
+        that breaks one of the hard rules in [CLAUDE.md](https://github.com/charles-niekirk/undercroft-mobile/blob/main/CLAUDE.md#hard-rules).
+        For example a CLEAR card read as an all-clear, an UNAVAILABLE source counted as
+        clear, a missing caveat or precision, or a report body or address stored on the device.
+  - type: dropdown
+    id: rule
+    attributes:
+      label: Rule broken
+      options:
+        - "1. Calls something other than Undercroft"
+        - "2. CLEAR shown as an all-clear, or caveats missing"
+        - "3. UNAVAILABLE or UNRECOGNISED shown or counted as clear"
+        - "4. Precision or precision note missing or reworded"
+        - "5. Match, provenance or stale details missing from the detail view"
+        - "6. Jurisdiction banner missing"
+        - "7. Attributions missing or altered (including Ofcom)"
+        - "8. EPC address notice missing, or address lines persisted"
+        - "9. Report bodies stored, or retention limits not kept"
+        - "10. UPRN not a string, or unknown enum not UNRECOGNISED"
+        - "11. API key or headers logged, compiled in or committed"
+        - "12. Severity shown by colour alone"
+        - "13. Stream handling (summary, cancellation, SDK streamReport)"
+        - "Other"
+    validations:
+      required: true
+  - type: textarea
+    id: shown
+    attributes:
+      label: What the app shows
+      description: The screen, the card and the wording. A screenshot is welcome.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What the rule requires
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options: [Android, iOS, Both]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: App version or commit
+  - type: markdown
+    attributes:
+      value: |
+        Please use a fictional postcode such as `ZZ1 1ZZ` where you can. Don't paste your
+        API key, request headers, or real address lines.
