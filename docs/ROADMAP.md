@@ -43,7 +43,7 @@ What can run at once. Each wave starts when everything it depends on has merged.
 
 ## Prerequisite in the API repo
 
-- [ ] **API‑A Kotlin SDK iOS targets** — in `charles-niekirk/undercroft`, branch
+- [x] **API‑A Kotlin SDK iOS targets** — in `charles-niekirk/undercroft`, branch
   `feat/sdk-ios-targets` (that PR adds itself to the API repo's roadmap)
   - Depends on: nothing
   - Model: **Sonnet 5.5** (a build-file change and one CI job)
