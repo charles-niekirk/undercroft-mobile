@@ -91,7 +91,7 @@ What can run at once. Each wave starts when everything it depends on has merged.
   - Update CLAUDE.md "Commands" with the real task names.
   - Done when: `./gradlew build` and lint pass, and the Android debug app and iOS simulator
     app both launch showing two tabs. On iOS the tab bar is the native `TabView`.
-- [ ] **0.3 CI** ∥ — `ci/0.3-ci`
+- [x] **0.3 CI** ∥ — `ci/0.3-ci`
   - Depends on: 0.2
   - Model: **Sonnet 5.5** (standard workflow wiring)
   - GitHub Actions:
