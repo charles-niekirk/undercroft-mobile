@@ -24,6 +24,9 @@ kotlin {
     iosSimulatorArm64()
 
     sourceSets {
+        commonMain.dependencies {
+            implementation(libs.undercroft.client)
+        }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
         }
