@@ -14,6 +14,17 @@ updates:
       - dependency-name: "org.jetbrains.kotlinx:kotlinx-serialization*"
       - dependency-name: "org.jetbrains.kotlinx:kotlinx-coroutines*"
       - dependency-name: "org.jetbrains.kotlinx:kotlinx-datetime*"
+      # Kotlin 2.5.0 is tested with AGP up to 9.4.x and Gradle up to 9.8.x (see
+      # docs/ARCHITECTURE.md, "Versions"). Patch releases inside those lines still come
+      # through; anything newer waits for a Kotlin bump that supports it.
+      - dependency-name: "com.android.application"
+        versions: [">= 9.5.0"]
+      - dependency-name: "com.android.kotlin.multiplatform.library"
+        versions: [">= 9.5.0"]
+      - dependency-name: "com.android.tools.build:gradle"
+        versions: [">= 9.5.0"]
+      - dependency-name: "gradle-wrapper"
+        versions: [">= 9.9.0"]
 
   - package-ecosystem: github-actions
     directory: /
