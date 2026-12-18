@@ -153,10 +153,19 @@ Metro (compile-time). There is one `@DependencyGraph AppGraph`, created by
 `ReportRepository.stream(postcode, uprn): Flow<ReportState>`
 
 ```
-Streaming(cardsById: LinkedHashMap<String, CatchCard>)   // cards replace by id
+Streaming(cardsById: Map<String, CatchCard>)   // insertion-ordered; cards replace by id in place
    ├─ summary arrives  → Complete(summary, cards ordered by summary.cardIds)
-   └─ anything else    → Failed(UiError)                   // cards discarded
+   └─ anything else    → Failed(UiError)         // cards discarded
 ```
+
+- **The implementation** is `StreamingReportRepository` (1.3). It takes a
+  `ReportEventSource` (`client::streamReport`) or an `UndercroftClient`, and a `Clock`
+  for `Retry-After` countdowns. Nothing is emitted before the first card, and the flow
+  never throws for a failed report.
+- **The summary is the report.** A card whose id is not in `card_ids` is shown while
+  streaming but left out of `Complete`, so the cards and the counts agree. A `card_ids`
+  entry with no card fails the report (`INCOMPLETE_REPORT`): a missing card is not a clear
+  one.
 
 - **What counts as failure.** Anything but a `summary` ends in `Failed`:
   `UndercroftException` (a refusal before the stream, or an `error` event),
@@ -182,6 +191,13 @@ slug, never the title.
 | `timeout`, `internal`, others, network errors | A generic failure | Retry |
 
 There are no automatic retry loops.
+
+In `core` (1.3), the rows are `UiError.InvalidQuery`, `KeyRefused`, `TryLater` (with
+`retryAfter`, and `retryAt` from the injected `Clock`), `SavedReportNotFound` and
+`Generic`, each with its `action`. `Throwable.toUiError(clock)` builds them. A 401 with
+no problem body is `KeyRefused`; any other refusal with no problem body, a non-SSE
+answer, or a body that doesn't decode is `Generic(UNEXPECTED_RESPONSE)`. They hold no
+text: the screens pick their strings.
 
 ### Secrets and settings
 
