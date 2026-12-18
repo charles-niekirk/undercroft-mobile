@@ -75,8 +75,9 @@ Three top-level tabs:
 
 - **iOS.** A SwiftUI shell owns a native `TabView`. On iOS 26 and later, built with
   Xcode 26 or later, it gets the Liquid Glass tab bar. Each tab hosts its own
-  `ComposeUIViewController`, exported from `composeApp` (`SearchTabViewController()`
-  and the others). All of them share one Metro graph, created once per process.
+  `ComposeUIViewController`, exported from `composeApp`'s iosMain as
+  `IosEntryPoint.shared.searchTabViewController()` and the others. All of them share one
+  Metro graph, created once per process on first use.
 - **Android.** The same per-tab Compose roots sit in a Compose `Scaffold` with a
   Material 3 `NavigationBar`.
 - **Back stacks.** Each tab has its own Navigation 3 back stack of `@Serializable`
@@ -84,13 +85,28 @@ Three top-level tabs:
   polymorphically, so each tab keeps a small key registry.
 - **Nav keys carry only** a postcode, a UPRN or a saved-report id. Never address text or
   report data (rule 8).
-- **Switching tabs from code.** A shared `TabRouter` (a `StateFlow<Tab>` in the graph)
-  handles jumps such as a 401 sending the user to Settings. The Swift shell and the
-  Android scaffold both observe it.
+- **Switching tabs from code.** A shared `TabRouter` (a `StateFlow<AppTab>` in the graph)
+  handles jumps such as a 401 sending the user to Settings. The Android scaffold collects
+  it. Swift can't collect a `StateFlow`, so iosMain adds `TabRouter.current` and
+  `TabRouter.observe { }` (returns a subscription to cancel), and the shell's
+  `TabSelection` mirrors it both ways. The enum is `AppTab`, not `Tab`, so it doesn't
+  clash with SwiftUI's `Tab`.
 - **ViewModels** are scoped to their nav entry with the lifecycle ViewModel nav-entry
   decorator, so popping the report screen clears its ViewModel and cancels its stream.
-- **iOS deployment target:** set in 0.2, iOS 17 or later. Liquid Glass shows on 26 and
-  later, and older systems get the standard tab bar.
+  0.2 confirmed it is multiplatform:
+  `org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-navigation3` 2.11.0 publishes
+  `iosArm64` and `iosSimulatorArm64`. The first PR with a ViewModel adds it, and passes
+  `rememberViewModelStoreNavEntryDecorator()` after the saveable-state decorator in each
+  tab's `NavDisplay`.
+- **Nav3 artifacts.** JetBrains publishes only `navigation3-ui`. It brings Google's
+  multiplatform `androidx.navigation3:navigation3-runtime` 1.2.0, which has
+  `rememberNavBackStack(SavedStateConfiguration, …)` for iOS.
+- **iOS deployment target: iOS 18.5** (set in 0.2). 18 gives SwiftUI's value-based `Tab`
+  API. Compose 1.13's bundled ICU data is built for 18.5, so a lower target gets a linker
+  warning. Liquid Glass shows on 26 and later, and older systems get the standard tab
+  bar.
+- **Android:** `minSdk` 26, `compileSdk` 37.1 (Compose 1.13 needs API 37.1 to compile
+  against), `targetSdk` 37.
 
 ## Dependency injection
 
@@ -99,9 +115,14 @@ Metro (compile-time). There is one `@DependencyGraph AppGraph`, created by
 
 - Bindings: the `ClientProvider`, repositories, `SecretStore`, DataStores, `Clock`,
   `TabRouter`.
-- **ViewModels** are injected through Metro's ViewModel integration (metrox). If 0.2
-  finds no multiplatform artifact for it, they come from a small
-  `ViewModelProvider.Factory` backed by the graph. 0.2 records which.
+- **ViewModels** are injected through Metro's ViewModel integration (metrox). 0.2
+  confirmed `dev.zacsweers.metro:metrox-viewmodel` and `metrox-viewmodel-compose` 1.6.1
+  publish `iosArm64` and `iosSimulatorArm64`, so no hand-written factory is needed. The
+  first PR with a ViewModel adds `metrox-viewmodel-compose`: `AppGraph` extends
+  `ViewModelGraph`, ViewModels use `@ViewModelKey` with `@ContributesIntoMap(AppScope::class)`,
+  the tab roots provide `LocalMetroViewModelFactory`, and screens call `metroViewModel()`.
+- **Creating the graph.** `composeApp` exposes `createAppGraph()`, so the app shells
+  don't apply the Metro compiler plugin. 0.2's graph holds only `TabRouter`.
 - **Kotlin coupling.** Metro is a compiler plugin. A Kotlin bump (made in step with the
   SDK) needs a Metro release that supports the new Kotlin.
 
@@ -263,27 +284,40 @@ plain text files replayed through `MockEngine` with `Content-Type: text/event-st
 
 ## Versions
 
-Verified on the web on 2026-12-17. 0.2 checks them again before pinning, and records any
-change here.
+Verified on the web on 2026-12-17, and again by 0.2 on 2026-12-18 against Maven Central,
+Google Maven, the Gradle plugin portal, GitHub releases and the Kotlin docs
+(`docs/v.list` gives Kotlin 2.5.0's tested range: Gradle 8.14–9.8.1, AGP 8.8.2–9.4.1,
+Xcode 27). Newer releases are noted where we don't take them.
 
 | Piece | Version | Notes |
 | --- | --- | --- |
 | Kotlin | 2.5.0 | Latest stable. Equals the SDK's pin. |
-| Ktor | 3.6.2 | The SDK's pin. 3.6.3 is out; bump it with the SDK. |
-| kotlinx.serialization / coroutines / datetime | 1.13.0 / 1.11.0 / 0.8.0 | The SDK's pins. |
-| Compose Multiplatform | 1.13.0 | Compiler plugin `org.jetbrains.kotlin.plugin.compose` 2.5.0. |
+| Ktor | 3.6.2 | The SDK's pin (from 0.4). 3.6.3 is out; bump it with the SDK. |
+| kotlinx.serialization / coroutines / datetime | 1.13.0 / 1.11.0 / 0.8.0 | The SDK's pins. 0.2 uses serialization and coroutines; both resolve to these. coroutines 1.12.0-rc01 and datetime 0.9.0 are out. |
+| Compose Multiplatform | 1.13.0 | Compiler plugin `org.jetbrains.kotlin.plugin.compose` 2.5.0. Libraries by coordinate (`org.jetbrains.compose.runtime:runtime` etc.), Material 3 is `org.jetbrains.compose.material3:material3` 1.13.0. 1.14.0-alpha01 is out. |
 | Android Gradle Plugin | 9.4.1 | The newest AGP that Kotlin 2.5.0 is tested with. AGP 9.5.3 exists but is untested with it. |
-| Gradle | 9.8.1 | The newest Gradle that Kotlin 2.5.0 is tested with (9.9.4 exists). |
-| compileSdk / targetSdk | 37 | 0.2 confirms AGP 9.4.1 accepts it. |
-| Navigation 3 (multiplatform) | `org.jetbrains.androidx.navigation3:navigation3-ui` 1.2.0 | |
-| Lifecycle (multiplatform) | `org.jetbrains.androidx.lifecycle` 2.11.0 | `viewmodel-compose`, `runtime-compose`, and the nav3 ViewModel decorator if published (0.2 checks). |
-| Metro | 1.6.1 | Supports Kotlin 2.5.0 and iOS. |
-| DataStore | 1.3.0 | `datastore-preferences-core`, multiplatform. |
-| Roborazzi | 1.82.0 | Android host only. |
-| ktlint / ktlint-gradle / compose-rules | 2.0.0 / 15.0.1 / 0.7.0 | 0.2 confirms. detekt 2 is still alpha. |
-| Turbine | 1.2.1 | |
+| Gradle | 9.8.1 | The newest Gradle that Kotlin 2.5.0 is tested with (9.9.4 exists). The wrapper pins the distribution's SHA-256. |
+| compileSdk / targetSdk / minSdk | 37.1 / 37 / 26 | **Changed in 0.2:** Compose 1.13's AARs require compileSdk 37.1 (`minorApiLevel = 1`); AGP 9.4.1 accepts it. minSdk 26 is above Compose's floor of 24. |
+| androidx.activity | 1.13.0 | `activity-compose`, for `androidApp`. |
+| Navigation 3 (multiplatform) | `org.jetbrains.androidx.navigation3:navigation3-ui` 1.2.0 | Brings `androidx.navigation3:navigation3-runtime` 1.2.0. 1.3.0-alpha01 is out. |
+| Lifecycle (multiplatform) | `org.jetbrains.androidx.lifecycle` 2.11.0 | `runtime-compose` from 0.2. `viewmodel-compose` and `viewmodel-navigation3` (the nav3 ViewModel decorator, published for iOS) arrive with the first ViewModel. |
+| Metro | 1.6.1 | Supports Kotlin 2.5.0 and iOS. `metrox-viewmodel(-compose)` 1.6.1 is multiplatform. |
+| DataStore | 1.3.0 | `datastore-preferences-core`, multiplatform. Added in 1.1. 1.4.0-alpha01 is out. |
+| Roborazzi | 1.82.0 | Android host only. Added in 1.2. |
+| ktlint / ktlint-gradle / compose-rules | 2.0.0 / 15.0.1 / 0.7.0 | **Coordinates changed:** ktlint 2 is `io.github.ktlint.core` (Pinterest no longer maintains it); compose-rules is `io.nlopez.compose.rules:ktlint`, and 0.7.0 is the first release for ktlint 2. Both target Java 17 bytecode. detekt 2 is still alpha. |
+| Turbine | 1.2.1 | Added with the first Flow test. |
 | maplibre-compose | 0.21.0 or 0.22.x | Chosen in 6.1. |
 | Xcode | 27 | Kotlin 2.5.0's tested Xcode. GitHub's `macos-latest` ships 26.x, so 0.3 pins an image that has 27. |
+
+### Lint and warnings
+
+- The root build applies ktlint-gradle to every subproject, with ktlint 2.0.0 and the
+  compose-rules ruleset. `check` (and so `build`) runs `ktlintCheck`.
+- `.editorconfig` sets `ktlint_official`, 120 columns, and lets `@Composable` functions be
+  PascalCase. `chain-method-continuation` is off for `*.kts` only, so catalog lookups
+  like `libs.versions.android.minSdk.get().toInt()` stay on one line.
+- `allWarningsAsErrors` is set on every Kotlin compilation in our subprojects. The SDK
+  is an included build, not a subproject, so its generated code is exempt.
 
 ## Work in the API repo
 
