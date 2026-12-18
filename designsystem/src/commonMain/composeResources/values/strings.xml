@@ -31,4 +31,30 @@
     <string name="unavailable_reason_unrecognised">Reason not recognised</string>
     <string name="unavailable_not_clear">Not a clear result: this check says nothing about the property.</string>
 
+    <!-- Precision statement. "This postcode's centre" is the API's wording; never "your home". -->
+    <string name="precision_building_title">Checked at the chosen building</string>
+    <string name="precision_building_body">Matched at the building's own location (its UPRN).</string>
+    <string name="precision_centroid_title">Checked at this postcode's centre</string>
+    <string name="precision_centroid_body">Not at the property itself. A postcode can cover many buildings and straddle boundaries.</string>
+    <string name="precision_unrecognised_title">Precision not recognised</string>
+    <string name="precision_unrecognised_body">Treat these results as matched near the postcode, not at the property itself.</string>
+
+    <!-- Precision note headings, by PrecisionFallback. The API's message follows, unchanged. -->
+    <string name="precision_note_uprn_not_found">The chosen address wasn't found</string>
+    <string name="precision_note_uprn_not_in_postcode">The chosen address isn't in this postcode</string>
+    <string name="precision_note_outside_great_britain">Building points cover Great Britain only</string>
+    <string name="precision_note_uprn_lookup_unavailable">The address lookup was unavailable</string>
+    <string name="precision_note_unrecognised">The chosen address wasn't used</string>
+
+    <!-- Jurisdiction banner headings. The API's banner_message follows, unchanged. -->
+    <string name="jurisdiction_wales">Coverage in Wales</string>
+    <string name="jurisdiction_scotland">Coverage in Scotland</string>
+    <string name="jurisdiction_northern_ireland">Coverage in Northern Ireland</string>
+    <string name="jurisdiction_england">Coverage in England</string>
+    <string name="jurisdiction_unrecognised">Coverage</string>
+    <string name="jurisdiction_fallback_message">Some national datasets don't cover this country. Their checks are marked not checked.</string>
+
+    <!-- Summary counts. -->
+    <string name="summary_count_description">%1$d %2$s</string>
+
 </resources>
