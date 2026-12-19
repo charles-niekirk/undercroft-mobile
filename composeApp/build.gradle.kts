@@ -7,6 +7,7 @@ plugins {
     alias(libs.plugins.compose.multiplatform)
     alias(libs.plugins.compose.compiler)
     alias(libs.plugins.metro)
+    alias(libs.plugins.roborazzi)
 }
 
 kotlin {
@@ -19,7 +20,11 @@ kotlin {
                 }
         }
         minSdk = libs.versions.android.minSdk.get().toInt()
-        withHostTest {}
+        withHostTest {
+            // Robolectric reads the merged resources and assets, so the screenshot tests see
+            // the Compose resources.
+            isIncludeAndroidResources = true
+        }
         // Packages the Compose resources (strings) into the app's assets.
         androidResources { enable = true }
         compilerOptions {
@@ -49,9 +54,27 @@ kotlin {
             implementation(libs.kotlinx.coroutines.test)
             implementation(libs.turbine)
         }
+        getByName("androidHostTest").dependencies {
+            implementation(libs.junit)
+            implementation(libs.robolectric)
+            implementation(libs.roborazzi)
+            implementation(libs.roborazzi.compose)
+        }
     }
 }
 
 compose.resources {
     packageOfResClass = "live.undercroft.app.resources"
+}
+
+tasks.withType<Test>().configureEach {
+    // The screenshot tests decode the shared fixtures straight from fixtures/.
+    val fixtures = rootProject.layout.projectDirectory.dir("fixtures")
+    inputs.dir(fixtures).withPropertyName("fixtures").withPathSensitivity(PathSensitivity.RELATIVE)
+    systemProperty("undercroft.fixtures", fixtures.asFile.absolutePath)
+    // The goldens the tests compare against (or rewrite), so a changed golden reruns them.
+    inputs
+        .files(layout.projectDirectory.dir("screenshots"))
+        .withPropertyName("goldens")
+        .withPathSensitivity(PathSensitivity.RELATIVE)
 }
