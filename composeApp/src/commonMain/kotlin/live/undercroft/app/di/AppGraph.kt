@@ -14,9 +14,15 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import live.undercroft.app.navigation.TabRouter
 import live.undercroft.core.client.ClientProvider
+import live.undercroft.core.client.ClientReportEventSource
+import live.undercroft.core.report.ReportRepository
+import live.undercroft.core.report.StreamingReportRepository
 import live.undercroft.core.settings.PlatformServices
 import live.undercroft.core.settings.SecretStore
 import live.undercroft.core.settings.SettingsStore
+import live.undercroft.designsystem.attribution.KtorLogoLoader
+import live.undercroft.designsystem.attribution.LogoLoader
+import kotlin.time.Clock
 
 /**
  * The app's one dependency graph, created once per process (by the Android `Application`
@@ -26,6 +32,8 @@ import live.undercroft.core.settings.SettingsStore
 interface AppGraph : ViewModelGraph {
     val tabRouter: TabRouter
     val clientProvider: ClientProvider
+    val reportRepository: ReportRepository
+    val logoLoader: LogoLoader
 
     @Provides
     fun secretStore(platform: PlatformServices): SecretStore = platform.secretStore
@@ -45,6 +53,27 @@ interface AppGraph : ViewModelGraph {
         settings: SettingsStore,
         scope: CoroutineScope,
     ): ClientProvider = ClientProvider(secrets, settings, scope)
+
+    /** The one clock: report countdowns tick against the same clock that dates them. */
+    @Provides
+    @SingleIn(AppScope::class)
+    fun clock(): Clock = Clock.System
+
+    /** Reports stream through the SDK's `streamReport`, on the provider's current client. */
+    @Provides
+    @SingleIn(AppScope::class)
+    fun reportRepository(
+        clients: ClientProvider,
+        clock: Clock,
+    ): ReportRepository = StreamingReportRepository(ClientReportEventSource(clients), clock)
+
+    /**
+     * Fetches the Ofcom logo, with its own plain HTTP client: never the SDK's, which sends the
+     * API key. One per process, so the logo is fetched once.
+     */
+    @Provides
+    @SingleIn(AppScope::class)
+    fun logoLoader(): LogoLoader = KtorLogoLoader()
 
     @DependencyGraph.Factory
     fun interface Factory {
