@@ -30,6 +30,15 @@ data class ReportKey(
 ) : NavKey
 
 /**
+ * One card's detail, opened from the report below it in the back stack. Only the card's [id]:
+ * the card itself is read from that report's state, so no report data is ever in a key.
+ */
+@Serializable
+data class CardKey(
+    val cardId: String,
+) : NavKey
+
+/**
  * Every key the Search tab's back stack can hold, registered for state saving. iOS can't
  * look keys up by reflection, so a key missing here fails to save. Keys carry only a
  * postcode, a UPRN or a saved-report id: never address text or report data.
@@ -42,6 +51,7 @@ internal val SearchNavKeys =
                     subclass(SearchHome::class, SearchHome.serializer())
                     subclass(AddressPickerKey::class, AddressPickerKey.serializer())
                     subclass(ReportKey::class, ReportKey.serializer())
+                    subclass(CardKey::class, CardKey.serializer())
                 }
             }
     }
