@@ -1,6 +1,7 @@
 package live.undercroft.app.ui
 
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.addPathNodes
@@ -17,4 +18,35 @@ internal object AppIcons {
                 fill = SolidColor(Color.Black),
             ).build()
     }
+
+    /** A pin: the report's point is a building. */
+    val Place: ImageVector by lazy {
+        icon(
+            "Place",
+            "M12,2C8.13,2 5,5.13 5,9c0,5.25 7,13 7,13s7,-7.75 7,-13c0,-3.87 -3.13,-7 -7,-7z" +
+                "M12,11.5c-1.38,0 -2.5,-1.12 -2.5,-2.5s1.12,-2.5 2.5,-2.5 2.5,1.12 2.5,2.5 -1.12,2.5 -2.5,2.5z",
+        )
+    }
+
+    /** A ring and its centre: the report's point is the postcode's centre. */
+    val Centre: ImageVector by lazy {
+        icon(
+            "Centre",
+            "M12,2C6.49,2 2,6.49 2,12s4.49,10 10,10 10,-4.49 10,-10S17.51,2 12,2z" +
+                "M12,20c-4.41,0 -8,-3.59 -8,-8s3.59,-8 8,-8 8,3.59 8,8 -3.59,8 -8,8z" +
+                "M15,12c0,1.66 -1.34,3 -3,3s-3,-1.34 -3,-3 1.34,-3 3,-3 3,1.34 3,3z",
+        )
+    }
+
+    private fun icon(
+        name: String,
+        pathData: String,
+    ): ImageVector =
+        ImageVector
+            .Builder(name, 24.dp, 24.dp, 24f, 24f)
+            .addPath(
+                pathData = addPathNodes(pathData),
+                pathFillType = PathFillType.EvenOdd,
+                fill = SolidColor(Color.Black),
+            ).build()
 }
