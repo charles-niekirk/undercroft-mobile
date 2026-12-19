@@ -279,7 +279,7 @@ What can run at once. Each wave starts when everything it depends on has merged.
     "expires <date>; opens in Undercroft with an API key".
   - Done when: tests cover each problem, and the share sheet opens on both platforms
     (manual).
-- [ ] **4.2 Saved tab and opening a saved report** ∥ — `feat/4.2-open-saved`
+- [x] **4.2 Saved tab and opening a saved report** ∥ — `feat/4.2-open-saved`
   - Depends on: 1.4
   - Model: **Sonnet 5.5** (reuses the report screen)
   - Adds the Saved tab (native on iOS, a `NavigationBar` item on Android).
