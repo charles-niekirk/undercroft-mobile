@@ -42,8 +42,8 @@
     <string name="search_title">Search</string>
     <string name="search_intro">Enter a UK postcode to see what national open data records there.</string>
     <string name="search_postcode_field">Postcode</string>
-    <string name="search_postcode_hint">A full postcode, like ZZ1 1ZZ</string>
-    <string name="search_postcode_shape_hint">That doesn’t look like a full postcode, like ZZ1 1ZZ. You can still try it.</string>
+    <string name="search_postcode_hint">A full postcode, like ZZ1&#160;1ZZ</string>
+    <string name="search_postcode_shape_hint">That doesn’t look like a full postcode, like ZZ1&#160;1ZZ. You can still try it.</string>
     <string name="search_get_report">Get report</string>
 
     <string name="report_title">Report for %1$s</string>

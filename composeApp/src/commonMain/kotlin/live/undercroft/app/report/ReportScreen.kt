@@ -27,6 +27,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
@@ -165,7 +166,12 @@ private fun ColumnScope.InProgress(
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Text(stringResource(Res.string.report_in_progress), style = MaterialTheme.typography.titleMedium)
-        LinearProgressIndicator(Modifier.fillMaxWidth())
+        if (LocalInspectionMode.current) {
+            // Previews and screenshots draw a still bar: an endless animation never settles.
+            LinearProgressIndicator(progress = { STILL_PROGRESS }, modifier = Modifier.fillMaxWidth())
+        } else {
+            LinearProgressIndicator(Modifier.fillMaxWidth())
+        }
         Text(
             text =
                 if (content.groups.isEmpty()) {
@@ -233,7 +239,7 @@ private fun ColumnScope.Failed(
                 style = MaterialTheme.typography.bodyMedium,
             )
         }
-        if (error.action == UiError.Action.RETRY) {
+        if (error is UiError.Generic) {
             Text(
                 stringResource(Res.string.report_failed_cards_discarded),
                 style = MaterialTheme.typography.bodySmall,
@@ -277,3 +283,6 @@ private fun ColumnScope.Failed(
 private fun SectionHeading(text: String) {
     Text(text, style = MaterialTheme.typography.titleSmall, modifier = Modifier.semantics { heading() })
 }
+
+/** How far the still progress bar in previews and screenshots is drawn. */
+private const val STILL_PROGRESS = 0.4f
