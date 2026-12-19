@@ -47,6 +47,7 @@ kotlin {
             implementation(libs.compose.components.resources)
             api(libs.metrox.viewmodel.compose)
             implementation(libs.kotlinx.coroutines.core)
+            implementation(libs.kotlinx.datetime)
             implementation(libs.kotlinx.serialization.core)
         }
         commonTest.dependencies {
