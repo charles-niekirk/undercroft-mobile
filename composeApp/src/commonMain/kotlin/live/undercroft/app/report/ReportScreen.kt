@@ -74,6 +74,7 @@ internal fun ReportScreen(
     key: ReportKey,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
+    onChangePostcode: () -> Unit = onBack,
     viewModel: ReportViewModel = assistedMetroViewModel<ReportViewModel, ReportViewModel.Factory> { create(key) },
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -85,8 +86,7 @@ internal fun ReportScreen(
                 onBack = onBack,
                 onRetry = viewModel::retry,
                 onOpenSettings = viewModel::openSettings,
-                // Back to the postcode field, which still holds what was typed.
-                onChangePostcode = onBack,
+                onChangePostcode = onChangePostcode,
             ),
         modifier = modifier.fillMaxSize(),
     )

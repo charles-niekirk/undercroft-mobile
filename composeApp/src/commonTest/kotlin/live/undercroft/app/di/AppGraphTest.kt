@@ -1,6 +1,7 @@
 package live.undercroft.app.di
 
 import androidx.lifecycle.viewmodel.CreationExtras
+import live.undercroft.app.address.AddressPickerViewModel
 import live.undercroft.app.report.ReportViewModel
 import live.undercroft.app.settings.FakeSettingsStore
 import live.undercroft.app.settings.InMemorySecretStore
@@ -44,6 +45,16 @@ class AppGraphTest {
         val graph = graph()
         val factory = graph.metroViewModelFactory.createManuallyAssistedFactory(ReportViewModel.Factory::class)()
         assertIs<ReportViewModel.Factory>(factory)
+        graph.clientProvider.close()
+    }
+
+    @Test
+    fun theAddressPickerViewModelFactoryComesFromTheGraph() {
+        val graph = graph()
+        val factory =
+            graph.metroViewModelFactory.createManuallyAssistedFactory(AddressPickerViewModel.Factory::class)()
+        assertIs<AddressPickerViewModel.Factory>(factory)
+        assertSame(graph.addressRepository, graph.addressRepository)
         graph.clientProvider.close()
     }
 

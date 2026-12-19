@@ -13,6 +13,7 @@ import androidx.navigation3.runtime.rememberDecoratedNavEntries
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
+import live.undercroft.app.address.AddressPickerScreen
 import live.undercroft.app.report.ReportScreen
 
 /**
@@ -44,16 +45,35 @@ fun rememberSearchTabState(): SearchTabState {
                 entryProvider {
                     entry<SearchHome> {
                         SearchScreen(
-                            onGetReport = { postcode -> backStack.add(ReportKey(postcode)) },
+                            onGetReport = { postcode -> backStack.add(AddressPickerKey(postcode)) },
                             modifier = Modifier.fillMaxSize(),
                         )
                     }
+                    entry<AddressPickerKey> { key ->
+                        AddressPickerScreen(
+                            key = key,
+                            onBack = { backStack.removeLastOrNull() },
+                            // A UPRN for that building's report, or none for the postcode's centre.
+                            onChoose = { uprn -> backStack.add(ReportKey(key.postcode, uprn)) },
+                            onChangePostcode = { backStack.removeLastOrNull() },
+                        )
+                    }
                     entry<ReportKey> { key ->
-                        ReportScreen(key = key, onBack = { backStack.removeLastOrNull() })
+                        ReportScreen(
+                            key = key,
+                            onBack = { backStack.removeLastOrNull() },
+                            // Back to the postcode field, which still holds what was typed.
+                            onChangePostcode = { backStack.retainFirst() },
+                        )
                     }
                 },
         )
     return SearchTabState(backStack, entries)
+}
+
+/** Pops everything above the first entry, the postcode field. */
+private fun NavBackStack<NavKey>.retainFirst() {
+    while (size > 1) removeLastOrNull()
 }
 
 /** The Search tab's root: its own back stack, starting at [SearchHome]. */

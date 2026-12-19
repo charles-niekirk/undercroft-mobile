@@ -13,6 +13,9 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import live.undercroft.app.navigation.TabRouter
+import live.undercroft.core.address.AddressRepository
+import live.undercroft.core.address.DefaultAddressRepository
+import live.undercroft.core.client.ClientAddressSource
 import live.undercroft.core.client.ClientProvider
 import live.undercroft.core.client.ClientReportEventSource
 import live.undercroft.core.report.ReportRepository
@@ -33,6 +36,7 @@ interface AppGraph : ViewModelGraph {
     val tabRouter: TabRouter
     val clientProvider: ClientProvider
     val reportRepository: ReportRepository
+    val addressRepository: AddressRepository
     val logoLoader: LogoLoader
 
     @Provides
@@ -66,6 +70,14 @@ interface AppGraph : ViewModelGraph {
         clients: ClientProvider,
         clock: Clock,
     ): ReportRepository = StreamingReportRepository(ClientReportEventSource(clients), clock)
+
+    /** The address picker's lookup, on the provider's current client. */
+    @Provides
+    @SingleIn(AppScope::class)
+    fun addressRepository(
+        clients: ClientProvider,
+        clock: Clock,
+    ): AddressRepository = DefaultAddressRepository(ClientAddressSource(clients), clock)
 
     /**
      * Fetches the Ofcom logo, with its own plain HTTP client: never the SDK's, which sends the

@@ -43,8 +43,19 @@ class AddressRepositoryTest {
             secrets.secret = Fixtures.API_KEY
             val found = assertIs<AddressLookup.Found>(repository().addresses(Fixtures.POSTCODE))
             assertEquals(6, found.list.addresses.size)
-            assertEquals("Flat 1", found.list.addresses.first().address?.first())
-            assertEquals(null, found.list.addresses.last().address)
+            assertEquals(
+                "Flat 1",
+                found.list.addresses
+                    .first()
+                    .address
+                    ?.first(),
+            )
+            assertEquals(
+                null,
+                found.list.addresses
+                    .last()
+                    .address,
+            )
             assertTrue(found.list.addressNotice != null)
             assertEquals(2, found.list.sources.size)
             assertEquals(
