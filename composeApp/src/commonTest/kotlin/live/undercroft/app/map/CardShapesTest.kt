@@ -136,4 +136,16 @@ class CardShapesTest {
         assertEquals("Point", anchor.getValue("type").jsonPrimitive.content)
         assertTrue(anchor.getValue("coordinates").jsonArray.size == 2)
     }
+
+    @Test
+    fun boundsGrowToAMinimumAboutTheirCentre() {
+        val tiny = LatLngBounds(-1.5001, 51.4999, -1.4999, 51.5001).atLeast(0.003)
+        assertEquals(-1.5015, tiny.west, 1e-9)
+        assertEquals(51.4985, tiny.south, 1e-9)
+        assertEquals(-1.4985, tiny.east, 1e-9)
+        assertEquals(51.5015, tiny.north, 1e-9)
+
+        val large = LatLngBounds(0.0, 0.0, 1.0, 1.0)
+        assertEquals(large, large.atLeast(0.003))
+    }
 }

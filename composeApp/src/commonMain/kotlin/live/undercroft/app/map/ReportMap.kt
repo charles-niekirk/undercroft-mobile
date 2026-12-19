@@ -165,7 +165,10 @@ private fun LiveMap(
                 }
             }
         }
-    val bounds = remember(point, shapes) { shapes.fold(LatLngBounds.of(point)) { acc, shape -> acc + shape.bounds } }
+    val bounds =
+        remember(point, shapes) {
+            shapes.fold(LatLngBounds.of(point)) { acc, shape -> acc + shape.bounds }.atLeast(MIN_FIT_DEGREES)
+        }
     LaunchedEffect(state, bounds) {
         if (shapes.isNotEmpty()) {
             state.fitCameraToBounds(
@@ -391,5 +394,8 @@ private val MapHeight = 240.dp
 private val FitPadding = 48.dp
 private val BadgeSize = 24.dp
 private const val POINT_ZOOM = 15.0
+
+/** The smallest area the camera fits, about 300 m north to south. */
+private const val MIN_FIT_DEGREES = 0.003
 private const val DARK_LUMINANCE = 0.5f
 private const val BADGE_ICON_INSET = 0.2f

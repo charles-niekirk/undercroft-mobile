@@ -35,6 +35,17 @@ internal data class LatLngBounds(
 
     val centre: LatLng get() = LatLng((south + north) / 2, (west + east) / 2)
 
+    /**
+     * These bounds, grown about their centre to at least [degrees] across each way, so a fit to
+     * a tiny shape doesn't zoom in past the street.
+     */
+    fun atLeast(degrees: Double): LatLngBounds {
+        val halfWidth = maxOf(east - west, degrees) / 2
+        val halfHeight = maxOf(north - south, degrees) / 2
+        val (latitude, longitude) = centre
+        return LatLngBounds(longitude - halfWidth, latitude - halfHeight, longitude + halfWidth, latitude + halfHeight)
+    }
+
     companion object {
         fun of(point: LatLng) = LatLngBounds(point.longitude, point.latitude, point.longitude, point.latitude)
 
