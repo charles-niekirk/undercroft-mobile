@@ -231,7 +231,7 @@ What can run at once. Each wave starts when everything it depends on has merged.
 
 ## Phase 3 — Card detail
 
-- [ ] **3.1 Card detail screen** ∥ — `feat/3.1-card-detail`
+- [x] **3.1 Card detail screen** ∥ — `feat/3.1-card-detail`
   - Depends on: 1.4 (can run alongside Phase 2)
   - Model: **Sonnet 5.5** (well-specified fields)
   - Tapping a card pushes `CardKey(cardId)`, reading the card from the report
