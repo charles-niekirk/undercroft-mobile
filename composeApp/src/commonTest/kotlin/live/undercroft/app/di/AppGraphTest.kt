@@ -1,6 +1,7 @@
 package live.undercroft.app.di
 
 import androidx.lifecycle.viewmodel.CreationExtras
+import live.undercroft.app.report.ReportViewModel
 import live.undercroft.app.settings.FakeSettingsStore
 import live.undercroft.app.settings.InMemorySecretStore
 import live.undercroft.app.settings.SettingsViewModel
@@ -35,6 +36,14 @@ class AppGraphTest {
         assertSame(graph.reportRepository, graph.reportRepository)
         assertIs<KtorLogoLoader>(graph.logoLoader)
         assertSame(graph.logoLoader, graph.logoLoader)
+        graph.clientProvider.close()
+    }
+
+    @Test
+    fun theReportViewModelFactoryComesFromTheGraph() {
+        val graph = graph()
+        val factory = graph.metroViewModelFactory.createManuallyAssistedFactory(ReportViewModel.Factory::class)()
+        assertIs<ReportViewModel.Factory>(factory)
         graph.clientProvider.close()
     }
 
