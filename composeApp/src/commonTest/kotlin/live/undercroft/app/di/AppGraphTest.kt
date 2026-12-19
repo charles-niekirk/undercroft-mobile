@@ -1,11 +1,14 @@
 package live.undercroft.app.di
 
 import androidx.lifecycle.viewmodel.CreationExtras
+import live.undercroft.app.report.ReportViewModel
 import live.undercroft.app.settings.FakeSettingsStore
 import live.undercroft.app.settings.InMemorySecretStore
 import live.undercroft.app.settings.SettingsViewModel
+import live.undercroft.core.report.StreamingReportRepository
 import live.undercroft.core.settings.BaseUrlPolicy
 import live.undercroft.core.settings.PlatformServices
+import live.undercroft.designsystem.attribution.KtorLogoLoader
 import kotlin.test.Test
 import kotlin.test.assertIs
 import kotlin.test.assertSame
@@ -23,6 +26,24 @@ class AppGraphTest {
     fun clientProviderIsOnePerGraph() {
         val graph = graph()
         assertSame(graph.clientProvider, graph.clientProvider)
+        graph.clientProvider.close()
+    }
+
+    @Test
+    fun theReportRepositoryAndLogoLoaderAreOnePerGraph() {
+        val graph = graph()
+        assertIs<StreamingReportRepository>(graph.reportRepository)
+        assertSame(graph.reportRepository, graph.reportRepository)
+        assertIs<KtorLogoLoader>(graph.logoLoader)
+        assertSame(graph.logoLoader, graph.logoLoader)
+        graph.clientProvider.close()
+    }
+
+    @Test
+    fun theReportViewModelFactoryComesFromTheGraph() {
+        val graph = graph()
+        val factory = graph.metroViewModelFactory.createManuallyAssistedFactory(ReportViewModel.Factory::class)()
+        assertIs<ReportViewModel.Factory>(factory)
         graph.clientProvider.close()
     }
 

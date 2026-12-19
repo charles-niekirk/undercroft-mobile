@@ -325,6 +325,7 @@ class ReportRepositoryTest {
         when (this) {
             is UiError.InvalidQuery -> reason.slug
             is UiError.TryLater -> reason.slug
+            UiError.NoKey -> null
             UiError.KeyRefused -> "unauthorized"
             UiError.SavedReportNotFound -> "saved-report-not-found"
             is Generic -> slug

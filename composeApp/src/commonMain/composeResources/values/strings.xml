@@ -37,4 +37,59 @@
     <string name="settings_server_https_only">This build connects only over HTTPS.</string>
     <string name="settings_server_cleartext_hosts">Use https://. Plain HTTP is allowed only to %1$s.</string>
     <string name="settings_server_debug_hint">Debug build: plain HTTP is allowed to %1$s.</string>
+    <string name="nav_back">Back</string>
+
+    <string name="search_title">Search</string>
+    <string name="search_intro">Enter a UK postcode to see what national open data records there.</string>
+    <string name="search_postcode_field">Postcode</string>
+    <string name="search_postcode_hint">A full postcode, like ZZ1&#160;1ZZ</string>
+    <string name="search_postcode_shape_hint">That doesn’t look like a full postcode, like ZZ1&#160;1ZZ. You can still try it.</string>
+    <string name="search_get_report">Get report</string>
+
+    <string name="report_title">Report for %1$s</string>
+    <string name="report_title_uprn">Report for %1$s, UPRN %2$s</string>
+    <string name="report_in_progress">Report in progress</string>
+    <string name="report_in_progress_body">Checks arrive as each source answers. Results aren’t complete until every check is in.</string>
+    <string name="report_starting">Starting the report…</string>
+    <string name="report_sources_pending">Data sources are credited when the report is complete.</string>
+    <string name="report_counts_heading">Summary</string>
+    <string name="report_cards_heading">Checks</string>
+
+    <string name="category_renovation_restrictions">Renovation restrictions</string>
+    <string name="category_nearby_development">Nearby development</string>
+    <string name="category_flood_risk">Flood risk</string>
+    <string name="category_running_costs">Running costs</string>
+    <string name="category_connectivity">Connectivity</string>
+    <string name="category_neighbourhood">Neighbourhood</string>
+    <string name="category_ground">Ground</string>
+    <string name="category_environment">Environment</string>
+    <string name="category_price_history">Price history</string>
+    <string name="category_unrecognised">Other checks</string>
+
+    <string name="report_failed_heading">The report failed</string>
+    <string name="report_failed_cards_discarded">No results are shown: a partial report isn’t a result.</string>
+    <string name="error_invalid_postcode">That isn’t a valid UK postcode. Check it and try again.</string>
+    <string name="error_postcode_not_found">That postcode wasn’t found. It may be new, or no longer in use.</string>
+    <string name="error_unsupported_territory">Undercroft doesn’t cover the Channel Islands or the Isle of Man.</string>
+    <string name="error_invalid_uprn">That building reference (UPRN) isn’t valid.</string>
+    <string name="error_no_key">No API key is saved. Add yours in Settings to get reports.</string>
+    <string name="error_key_refused">Your API key was refused. Check it in Settings.</string>
+    <string name="error_rate_limited">You’ve made too many requests for now.</string>
+    <string name="error_overloaded">The service is busy.</string>
+    <string name="error_not_ready">The service isn’t ready right now.</string>
+    <string name="error_geocoder_unavailable">The postcode lookup is unavailable right now.</string>
+    <string name="error_try_later">The service asked to be tried again later.</string>
+    <string name="error_saved_report_not_found">This saved report has expired, or never existed.</string>
+    <string name="error_timeout">The report took too long.</string>
+    <string name="error_network">Couldn’t reach the service. Check your connection.</string>
+    <string name="error_incomplete">The report ended before every check came in.</string>
+    <string name="error_unexpected">The service sent an answer this app couldn’t read.</string>
+    <string name="error_server">Something went wrong on the service.</string>
+    <plurals name="error_retry_in">
+        <item quantity="one">You can try again in %1$d second.</item>
+        <item quantity="other">You can try again in %1$d seconds.</item>
+    </plurals>
+    <string name="action_retry">Try again</string>
+    <string name="action_change_postcode">Change postcode</string>
+    <string name="action_open_settings">Open Settings</string>
 </resources>

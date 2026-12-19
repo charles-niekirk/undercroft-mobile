@@ -3,6 +3,7 @@ package live.undercroft.core.error
 import kotlinx.io.EOFException
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
+import live.undercroft.core.client.NoKeyException
 import live.undercroft.core.error.UiError.Generic
 import live.undercroft.core.error.UiError.InvalidQuery
 import live.undercroft.core.error.UiError.TryLater
@@ -73,6 +74,12 @@ class UiErrorMappingTest {
             TryLater(TryLater.Reason.RATE_LIMITED, retryAfter = null, retryAt = null),
             UndercroftException(429, problem, retryAfterSeconds = null).toUiError(clock),
         )
+    }
+
+    @Test
+    fun noSavedKeySendsTheUserToSettings() {
+        assertEquals(UiError.NoKey, NoKeyException().toUiError(clock))
+        assertEquals(UiError.Action.OPEN_SETTINGS, UiError.NoKey.action)
     }
 
     @Test

@@ -20,6 +20,7 @@ import live.undercroft.app.R
 import live.undercroft.app.navigation.AppTab
 import live.undercroft.app.navigation.TabRouter
 import live.undercroft.app.search.SearchTab
+import live.undercroft.app.search.rememberSearchTabState
 import live.undercroft.app.settings.SettingsTab
 
 /**
@@ -33,6 +34,8 @@ internal fun TabScaffold(
 ) {
     val selected by tabRouter.selected.collectAsStateWithLifecycle()
     val tabStates = rememberSaveableStateHolder()
+    // Above the tabs, so leaving Search doesn't pop its entries (and stop a report).
+    val searchTab = rememberSearchTabState()
     Scaffold(
         modifier = modifier,
         bottomBar = {
@@ -51,7 +54,7 @@ internal fun TabScaffold(
         val tabModifier = Modifier.padding(innerPadding).consumeWindowInsets(innerPadding)
         tabStates.SaveableStateProvider(selected.name) {
             when (selected) {
-                AppTab.SEARCH -> SearchTab(tabModifier)
+                AppTab.SEARCH -> SearchTab(tabModifier, searchTab)
                 AppTab.SETTINGS -> SettingsTab(tabModifier)
             }
         }
