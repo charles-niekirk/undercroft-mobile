@@ -106,6 +106,10 @@ Three top-level tabs:
   clash with SwiftUI's `Tab`.
 - **ViewModels** are scoped to their nav entry with the lifecycle ViewModel nav-entry
   decorator, so popping the report screen clears its ViewModel and cancels its stream.
+  Android's scaffold takes a hidden tab out of the composition, which the decorator would
+  count as popping every entry. So (from 1.4) a tab's back stack and decorated entries live
+  in a state holder (`rememberSearchTabState()`, via `rememberDecoratedNavEntries`) that the
+  scaffold remembers above the tabs. Switching tabs then keeps a report streaming.
   0.2 confirmed it is multiplatform:
   `org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-navigation3` 2.11.0 publishes
   `iosArm64` and `iosSimulatorArm64`. The first PR with a ViewModel adds it, and passes
@@ -197,7 +201,8 @@ There are no automatic retry loops.
 
 In `core` (1.3), the rows are `UiError.InvalidQuery`, `KeyRefused`, `TryLater` (with
 `retryAfter`, and `retryAt` from the injected `Clock`), `SavedReportNotFound` and
-`Generic`, each with its `action`. `Throwable.toUiError(clock)` builds them. A 401 with
+`Generic`, each with its `action`. 1.4 adds `NoKey` (no key saved, so no request was
+made; action Go to Settings), from `ClientReportEventSource`. `Throwable.toUiError(clock)` builds them. A 401 with
 no problem body is `KeyRefused`; any other refusal with no problem body, a non-SSE
 answer, or a body that doesn't decode is `Generic(UNEXPECTED_RESPONSE)`. They hold no
 text: the screens pick their strings.
