@@ -110,6 +110,7 @@ internal class ReportActions(
  *
  * @param saveAndShare The "Save and share" section, shown on a complete report. `null` for a
  *   report that is already saved.
+ * @param header Shown above the report, in its scrolling column: the saved report's dates, say.
  */
 @Composable
 internal fun ReportContent(
@@ -118,10 +119,11 @@ internal fun ReportContent(
     actions: ReportActions,
     modifier: Modifier = Modifier,
     saveAndShare: (@Composable () -> Unit)? = null,
+    header: (@Composable ColumnScope.() -> Unit)? = null,
 ) {
     Surface(modifier = modifier) {
         Column(Modifier.windowInsetsPadding(WindowInsets.safeDrawing)) {
-            TitleBar(state, actions.onBack)
+            ReportTitleBar(reportTitle(state), actions.onBack)
             Column(
                 modifier =
                     Modifier
@@ -129,6 +131,7 @@ internal fun ReportContent(
                         .padding(start = 16.dp, end = 16.dp, bottom = 24.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
+                header?.invoke(this)
                 when (val content = state.content) {
                     is ReportContent.InProgress -> InProgress(state, content, actions.onOpenCard)
                     is ReportContent.Complete -> Complete(content, logoLoader, actions.onOpenCard, saveAndShare)
@@ -140,8 +143,17 @@ internal fun ReportContent(
 }
 
 @Composable
-private fun TitleBar(
-    state: ReportUiState,
+private fun reportTitle(state: ReportUiState): String =
+    if (state.uprn == null) {
+        stringResource(Res.string.report_title, state.postcode)
+    } else {
+        stringResource(Res.string.report_title_uprn, state.postcode, state.uprn)
+    }
+
+/** The back arrow and [title] that head a report screen. */
+@Composable
+internal fun ReportTitleBar(
+    title: String,
     onBack: () -> Unit,
 ) {
     Row(
@@ -152,12 +164,7 @@ private fun TitleBar(
             Icon(AppIcons.ArrowBack, contentDescription = stringResource(Res.string.nav_back))
         }
         Text(
-            text =
-                if (state.uprn == null) {
-                    stringResource(Res.string.report_title, state.postcode)
-                } else {
-                    stringResource(Res.string.report_title_uprn, state.postcode, state.uprn)
-                },
+            text = title,
             style = MaterialTheme.typography.titleLarge,
             modifier = Modifier.semantics { heading() },
         )

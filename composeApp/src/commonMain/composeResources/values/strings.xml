@@ -82,6 +82,17 @@
         <item quantity="one">The register’s confidence in %1$d UPRN wasn’t checked this time. A later lookup may know it.</item>
         <item quantity="other">The register’s confidence in %1$d UPRNs wasn’t checked this time. A later lookup may know them.</item>
     </plurals>
+    <string name="saved_title">Saved reports</string>
+    <string name="saved_intro">Paste the id of a saved report, which starts with rpt_, to open it again. Anyone with a key for the same server can open a report you share the id of.</string>
+    <string name="saved_id_field">Saved report id</string>
+    <string name="saved_id_hint">rpt_ and 48 letters and digits</string>
+    <string name="saved_id_shape_hint">That doesn’t look like a saved report id. It is rpt_ and 48 hex digits (0 to 9, a to f).</string>
+    <string name="saved_open">Open saved report</string>
+    <string name="saved_title_bar">Saved report</string>
+    <string name="saved_opening">Opening the saved report…</string>
+    <string name="saved_notice">Saved %1$s, expires %2$s</string>
+    <string name="saved_notice_older">This is the report as it was when saved. Its data may be older than a new report’s.</string>
+    <string name="saved_failed_heading">The saved report couldn’t be opened</string>
 
     <string name="report_title">Report for %1$s</string>
     <string name="report_title_uprn">Report for %1$s, UPRN %2$s</string>
@@ -155,4 +166,5 @@
     </plurals>
     <string name="share_text_building">Undercroft saved report %1$s\nPostcode %2$s, UPRN %3$s\nExpires %4$s; opens in Undercroft with an API key.</string>
     <string name="share_text_postcode">Undercroft saved report %1$s\nPostcode %2$s (this postcode’s centre)\nExpires %3$s; opens in Undercroft with an API key.</string>
+    <string name="action_try_another_id">Try another id</string>
 </resources>

@@ -4,6 +4,7 @@ import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 import kotlinx.coroutines.flow.StateFlow
 import live.undercroft.app.report.ReportUiState
+import live.undercroft.app.saved.SavedReportKey
 
 /**
  * The state of each open report in a tab's back stack, by the report's position in it, so a
@@ -27,7 +28,11 @@ internal class ReportStates {
         backStack: List<NavKey>,
         position: Int,
     ): StateFlow<ReportUiState>? {
-        val reportAt = (position - 1 downTo 0).firstOrNull { backStack[it] is ReportKey } ?: return null
+        val reportAt =
+            (position - 1 downTo 0).firstOrNull {
+                backStack[it].let { key -> key is ReportKey || key is SavedReportKey }
+            }
+                ?: return null
         return byPosition[reportAt]
     }
 
