@@ -6,8 +6,8 @@
 kotlin = "2.5.0"
 agp = "9.4.1"
 android-compileSdk = "37"
-# Compose 1.13 needs API 37.1 to compile against.
-android-compileSdkMinor = "1"
+# maplibre-compose needs API 37.2 to compile against (Compose 1.13 needs 37.1).
+android-compileSdkMinor = "2"
 android-targetSdk = "37"
 android-minSdk = "26"
 compose-multiplatform = "1.13.0"
@@ -27,6 +27,7 @@ compose-rules = "0.7.0"
 roborazzi = "1.82.0"
 robolectric = "4.18.1"
 junit = "4.13.2"
+maplibre-compose = "0.21.0"
 
 [libraries]
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
@@ -57,6 +58,11 @@ androidx-lifecycle-viewmodel-navigation3 = { module = "org.jetbrains.androidx.li
 androidx-navigation3-ui = { module = "org.jetbrains.androidx.navigation3:navigation3-ui", version.ref = "androidx-navigation3" }
 androidx-datastore-preferences-core = { module = "androidx.datastore:datastore-preferences-core", version.ref = "androidx-datastore" }
 metrox-viewmodel-compose = { module = "dev.zacsweers.metro:metrox-viewmodel-compose", version.ref = "metro" }
+
+maplibre-compose = { module = "org.maplibre.compose:maplibre-compose", version.ref = "maplibre-compose" }
+# MapLibre Native's Android engine, one per graphics API. OpenGL ES runs on every device and
+# emulator; the Vulkan runtime would drop devices without a Vulkan driver.
+maplibre-compose-runtime-opengl-android = { module = "org.maplibre.compose:maplibre-compose-runtime-opengl-android", version.ref = "maplibre-compose" }
 
 compose-rules-ktlint = { module = "io.nlopez.compose.rules:ktlint", version.ref = "compose-rules" }
 
