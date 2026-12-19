@@ -91,6 +91,7 @@ internal fun ReportScreen(
                 onOpenCard = onOpenCard,
             ),
         modifier = modifier.fillMaxSize(),
+        saveAndShare = { SaveAndShare(key) },
     )
 }
 
@@ -106,6 +107,9 @@ internal class ReportActions(
 /**
  * The report screen for [state], without its ViewModel (screenshot tests draw this). It is as
  * tall as its content unless [modifier] says otherwise, and scrolls.
+ *
+ * @param saveAndShare The "Save and share" section, shown on a complete report. `null` for a
+ *   report that is already saved.
  */
 @Composable
 internal fun ReportContent(
@@ -113,6 +117,7 @@ internal fun ReportContent(
     logoLoader: LogoLoader?,
     actions: ReportActions,
     modifier: Modifier = Modifier,
+    saveAndShare: (@Composable () -> Unit)? = null,
 ) {
     Surface(modifier = modifier) {
         Column(Modifier.windowInsetsPadding(WindowInsets.safeDrawing)) {
@@ -126,7 +131,7 @@ internal fun ReportContent(
             ) {
                 when (val content = state.content) {
                     is ReportContent.InProgress -> InProgress(state, content, actions.onOpenCard)
-                    is ReportContent.Complete -> Complete(content, logoLoader, actions.onOpenCard)
+                    is ReportContent.Complete -> Complete(content, logoLoader, actions.onOpenCard, saveAndShare)
                     is ReportContent.Failed -> Failed(content, actions)
                 }
             }
@@ -207,12 +212,14 @@ private fun ColumnScope.Complete(
     content: ReportContent.Complete,
     logoLoader: LogoLoader?,
     onOpenCard: (String) -> Unit,
+    saveAndShare: (@Composable () -> Unit)?,
 ) {
     val report = content.report
     PrecisionStatement(report.precision, report.precisionNote)
     JurisdictionBanner(report.jurisdiction)
     SectionHeading(stringResource(Res.string.report_counts_heading))
     SummaryCounts(report.summary)
+    saveAndShare?.invoke()
     SectionHeading(stringResource(Res.string.report_cards_heading))
     content.cards.forEach { card -> Card(card, onOpenCard) }
     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
