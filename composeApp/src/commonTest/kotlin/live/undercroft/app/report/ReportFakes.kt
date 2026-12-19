@@ -1,5 +1,7 @@
 package live.undercroft.app.report
 
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
@@ -9,6 +11,9 @@ import kotlinx.coroutines.test.TestCoroutineScheduler
 import kotlinx.serialization.json.Json
 import live.undercroft.core.report.ReportRepository
 import live.undercroft.core.report.ReportState
+import live.undercroft.core.saved.ReportSaver
+import live.undercroft.core.saved.SaveResult
+import live.undercroft.core.saved.SavedReportRef
 import live.undercroft.designsystem.attribution.LogoLoader
 import undercroft.client.model.CatchCard
 import undercroft.client.model.Category
@@ -113,3 +118,44 @@ internal object TestReports {
             """.trimIndent(),
         )
 }
+
+/** A [ReportSaver] the test drives: each save waits for [finish]. It records the calls. */
+internal class FakeReportSaver : ReportSaver {
+    class Call(
+        val postcode: String,
+        val uprn: String?,
+    ) {
+        val result = CompletableDeferred<SaveResult>()
+        var cancelled = false
+    }
+
+    val calls = mutableListOf<Call>()
+    val last: Call get() = calls.last()
+
+    override suspend fun save(
+        postcode: String,
+        uprn: String?,
+    ): SaveResult {
+        val call = Call(postcode, uprn)
+        calls += call
+        return try {
+            call.result.await()
+        } catch (e: CancellationException) {
+            call.cancelled = true
+            throw e
+        }
+    }
+
+    fun finish(result: SaveResult) {
+        last.result.complete(result)
+    }
+}
+
+internal val SAVED_REF =
+    SavedReportRef(
+        id = "rpt_0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c4b5a6978",
+        postcode = "ZZ1 1ZZ",
+        uprn = "900000000001",
+        savedAt = Instant.parse("2026-12-11T09:30:01Z"),
+        expiresAt = Instant.parse("2026-12-25T09:30:00Z"),
+    )
