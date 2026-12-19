@@ -19,7 +19,8 @@ import kotlin.time.Instant
 
 /** The report screen in each state, from the fixtures. */
 class ReportScreenshotTest : ScreenshotTest() {
-    private val actions = ReportActions(onBack = {}, onRetry = {}, onOpenSettings = {}, onChangePostcode = {})
+    private val actions =
+        ReportActions(onBack = {}, onRetry = {}, onOpenSettings = {}, onChangePostcode = {}, onOpenCard = {})
     private val logo = LogoLoader { placeholderLogo() }
 
     private fun screen(
