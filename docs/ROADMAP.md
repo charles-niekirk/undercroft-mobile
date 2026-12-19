@@ -184,7 +184,7 @@ What can run at once. Each wave starts when everything it depends on has merged.
   - Done when: Turbine tests cover every SSE fixture, every pre-stream problem, a
     dropped connection, and cancellation cancelling the HTTP request (seen in
     `MockEngine`).
-- [ ] **1.4 Postcode entry and report screen** — `feat/1.4-report-screen`
+- [x] **1.4 Postcode entry and report screen** — `feat/1.4-report-screen`
   - Depends on: 1.1, 1.2, 1.3
   - Model: **Opus 5.5** (the main user flow, integrating everything so far)
   - Search tab:
