@@ -44,6 +44,11 @@ sealed interface UiError {
         }
     }
 
+    /** No API key is saved, so no request was made. */
+    data object NoKey : UiError {
+        override val action: Action get() = Action.OPEN_SETTINGS
+    }
+
     /** `unauthorized`: "Your API key was refused". */
     data object KeyRefused : UiError {
         override val action: Action get() = Action.OPEN_SETTINGS

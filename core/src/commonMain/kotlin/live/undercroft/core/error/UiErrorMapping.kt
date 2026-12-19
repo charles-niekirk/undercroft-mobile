@@ -1,6 +1,7 @@
 package live.undercroft.core.error
 
 import kotlinx.serialization.SerializationException
+import live.undercroft.core.client.NoKeyException
 import undercroft.client.IncompleteStreamException
 import undercroft.client.SseLimitException
 import undercroft.client.UndercroftException
@@ -22,6 +23,10 @@ fun Throwable.toUiError(clock: Clock): UiError =
     when (this) {
         is UndercroftException -> {
             toUiError(clock)
+        }
+
+        is NoKeyException -> {
+            UiError.NoKey
         }
 
         is IncompleteStreamException -> {
