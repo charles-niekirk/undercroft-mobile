@@ -46,6 +46,54 @@
     <string name="search_postcode_shape_hint">That doesn’t look like a full postcode, like ZZ1&#160;1ZZ. You can still try it.</string>
     <string name="search_get_report">Get report</string>
 
+    <string name="address_title">Choose an address</string>
+    <string name="address_title_postcode">Addresses in %1$s</string>
+    <string name="address_loading">Looking up the addresses…</string>
+    <string name="address_intro">Pick a building to check it by its UPRN, or use the postcode’s centre.</string>
+    <string name="address_use_centre">Use the postcode’s centre</string>
+    <string name="address_use_centre_body">Checks this postcode’s centre, not one building. A postcode can cover several.</string>
+    <string name="address_list_heading">Buildings in this postcode</string>
+    <string name="address_none">No buildings were listed for this postcode. You can still use the postcode’s centre.</string>
+    <string name="address_building_uprn">Building, UPRN %1$s</string>
+    <string name="address_uprn_line">UPRN %1$s</string>
+    <string name="address_energy_band">Energy band %1$s</string>
+    <string name="address_confidence_lower">UPRN less certain: it was matched by address, or is shared with another address. Check the building’s own address in the report.</string>
+    <string name="address_confidence_unknown">Where this UPRN came from isn’t known.</string>
+    <string name="address_no_uprn">No UPRN is recorded for this address, so it can’t be checked as a building.</string>
+    <string name="address_centroid_only">No building location is recorded, so checks may use this postcode’s centre.</string>
+    <string name="address_failed_heading">The addresses couldn’t be listed</string>
+    <string name="address_sources_heading">Not everything was checked</string>
+    <string name="address_source_not_checked">%1$s wasn’t checked: %2$s. That is not the same as having no entries.</string>
+    <string name="address_source_epc">The energy performance register (EPC)</string>
+    <string name="address_source_onsud">The ONS UPRN directory (ONSUD)</string>
+    <string name="address_source_other">A data source</string>
+    <string name="address_reason_upstream_error">the source failed</string>
+    <string name="address_reason_timeout">the source didn’t answer in time</string>
+    <string name="address_reason_rate_limited">the source is busy</string>
+    <string name="address_reason_out_of_jurisdiction">it isn’t covered in this country</string>
+    <string name="address_reason_not_configured">it isn’t set up on this service</string>
+    <string name="address_reason_no_property_match">no record for this property</string>
+    <string name="address_reason_unrecognised">reason not recognised</string>
+    <plurals name="address_skipped">
+        <item quantity="one">%1$d record in the register couldn’t be read, so it is missing from this list.</item>
+        <item quantity="other">%1$d records in the register couldn’t be read, so they are missing from this list.</item>
+    </plurals>
+    <plurals name="address_unchecked">
+        <item quantity="one">The register’s confidence in %1$d UPRN wasn’t checked this time. A later lookup may know it.</item>
+        <item quantity="other">The register’s confidence in %1$d UPRNs wasn’t checked this time. A later lookup may know them.</item>
+    </plurals>
+    <string name="saved_title">Saved reports</string>
+    <string name="saved_intro">Paste the id of a saved report, which starts with rpt_, to open it again. Anyone with a key for the same server can open a report you share the id of.</string>
+    <string name="saved_id_field">Saved report id</string>
+    <string name="saved_id_hint">rpt_ and 48 letters and digits</string>
+    <string name="saved_id_shape_hint">That doesn’t look like a saved report id. It is rpt_ and 48 hex digits (0 to 9, a to f).</string>
+    <string name="saved_open">Open saved report</string>
+    <string name="saved_title_bar">Saved report</string>
+    <string name="saved_opening">Opening the saved report…</string>
+    <string name="saved_notice">Saved %1$s, expires %2$s</string>
+    <string name="saved_notice_older">This is the report as it was when saved. Its data may be older than a new report’s.</string>
+    <string name="saved_failed_heading">The saved report couldn’t be opened</string>
+
     <string name="report_title">Report for %1$s</string>
     <string name="report_title_uprn">Report for %1$s, UPRN %2$s</string>
     <string name="report_in_progress">Report in progress</string>
@@ -92,6 +140,33 @@
     <string name="action_retry">Try again</string>
     <string name="action_change_postcode">Change postcode</string>
     <string name="action_open_settings">Open Settings</string>
+
+    <string name="save_heading">Save and share</string>
+    <string name="save_intro">Saves this report on the Undercroft server, for up to 30 days, so anyone with an API key can open it with the id. It can expire sooner, when a source’s terms limit how long its data may be kept.</string>
+    <string name="save_action">Save and share</string>
+    <string name="save_saving">Saving the report…</string>
+    <string name="save_saved_expires">Saved. It expires on %1$s.</string>
+    <string name="save_saved_id">Report id: %1$s</string>
+    <string name="save_saved_secret">Anyone with this id and an Undercroft API key can open the saved report, including any address details in it. Share it only with people who should see it.</string>
+    <string name="save_share_again">Share again</string>
+    <string name="save_failed_heading">The report wasn’t saved</string>
+    <string name="save_error_report_expiring">Some of this report’s data is about to expire, so it can’t be saved yet. Try again after the countdown, when the data will have been fetched afresh.</string>
+    <string name="save_error_saved_report_limit">This API key already holds as many saved reports as it may. Another can be saved once some have expired.</string>
+    <plurals name="save_retry_in_minutes">
+        <item quantity="one">You can try again in about %1$d minute.</item>
+        <item quantity="other">You can try again in about %1$d minutes.</item>
+    </plurals>
+    <plurals name="save_retry_in_hours">
+        <item quantity="one">You can try again in about %1$d hour.</item>
+        <item quantity="other">You can try again in about %1$d hours.</item>
+    </plurals>
+    <plurals name="save_retry_in_days">
+        <item quantity="one">You can try again in about %1$d day.</item>
+        <item quantity="other">You can try again in about %1$d days.</item>
+    </plurals>
+    <string name="share_text_building">Undercroft saved report %1$s\nPostcode %2$s, UPRN %3$s\nExpires %4$s; opens in Undercroft with an API key.</string>
+    <string name="share_text_postcode">Undercroft saved report %1$s\nPostcode %2$s (this postcode’s centre)\nExpires %3$s; opens in Undercroft with an API key.</string>
+    <string name="action_try_another_id">Try another id</string>
 
     <string name="report_map_heading">Map</string>
     <!-- The report's point, labelled by its precision. Keeps the API's wording. -->

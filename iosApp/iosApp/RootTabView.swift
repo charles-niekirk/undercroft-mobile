@@ -12,6 +12,10 @@ struct RootTabView: View {
                 ComposeTab(makeController: IosEntryPoint.shared.searchTabViewController)
                     .ignoresSafeArea()
             }
+            Tab("Saved", systemImage: "bookmark", value: AppTab.saved) {
+                ComposeTab(makeController: IosEntryPoint.shared.savedTabViewController)
+                    .ignoresSafeArea()
+            }
             Tab("Settings", systemImage: "gearshape", value: AppTab.settings) {
                 ComposeTab(makeController: IosEntryPoint.shared.settingsTabViewController)
                     .ignoresSafeArea()

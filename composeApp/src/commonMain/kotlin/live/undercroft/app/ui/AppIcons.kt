@@ -19,6 +19,16 @@ internal object AppIcons {
             ).build()
     }
 
+    /** Warning: a triangle with an exclamation mark. */
+    val Warning: ImageVector by lazy {
+        ImageVector
+            .Builder("Warning", 24.dp, 24.dp, 24f, 24f)
+            .addPath(
+                pathData = addPathNodes("M1,21h22L12,2 1,21zM13,18h-2v-2h2v2zM13,14h-2v-4h2v4z"),
+                fill = SolidColor(Color.Black),
+            ).build()
+    }
+
     /** A pin: the report's point is a building. */
     val Place: ImageVector by lazy {
         icon(

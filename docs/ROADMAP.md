@@ -205,7 +205,7 @@ What can run at once. Each wave starts when everything it depends on has merged.
 
 ## Phase 2 — Building precision
 
-- [ ] **2.1 Address picker** — `feat/2.1-address-picker`
+- [x] **2.1 Address picker** — `feat/2.1-address-picker`
   - Depends on: 1.4
   - Model: **Sonnet 5.5** (one endpoint and a list, with the rules already in components)
   - `GET /v1/postcodes/{pc}/addresses`, after the postcode is entered. The list shows:
@@ -231,7 +231,7 @@ What can run at once. Each wave starts when everything it depends on has merged.
 
 ## Phase 3 — Card detail
 
-- [ ] **3.1 Card detail screen** ∥ — `feat/3.1-card-detail`
+- [x] **3.1 Card detail screen** ∥ — `feat/3.1-card-detail`
   - Depends on: 1.4 (can run alongside Phase 2)
   - Model: **Sonnet 5.5** (well-specified fields)
   - Tapping a card pushes `CardKey(cardId)`, reading the card from the report
@@ -269,7 +269,7 @@ What can run at once. Each wave starts when everything it depends on has merged.
 
 ## Phase 4 — Save, share and history
 
-- [ ] **4.1 Save and share** ∥ — `feat/4.1-save-share`
+- [x] **4.1 Save and share** ∥ — `feat/4.1-save-share`
   - Depends on: 1.4
   - Model: **Sonnet 5.5** (one POST and a platform share sheet)
   - A "Save and share" action on a complete report → `POST /v1/reports`.
@@ -279,7 +279,7 @@ What can run at once. Each wave starts when everything it depends on has merged.
     "expires <date>; opens in Undercroft with an API key".
   - Done when: tests cover each problem, and the share sheet opens on both platforms
     (manual).
-- [ ] **4.2 Saved tab and opening a saved report** ∥ — `feat/4.2-open-saved`
+- [x] **4.2 Saved tab and opening a saved report** ∥ — `feat/4.2-open-saved`
   - Depends on: 1.4
   - Model: **Sonnet 5.5** (reuses the report screen)
   - Adds the Saved tab (native on iOS, a `NavigationBar` item on Android).

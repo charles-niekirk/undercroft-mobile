@@ -1,9 +1,11 @@
 package live.undercroft.app.screenshots
 
 import kotlinx.serialization.json.Json
+import undercroft.client.model.AddressList
 import undercroft.client.model.CatchCard
 import undercroft.client.model.PropertyReport
 import undercroft.client.model.ReportSummary
+import undercroft.client.model.SavedReport
 import java.io.File
 
 /**
@@ -15,8 +17,15 @@ object Fixtures {
     private val dir =
         File(checkNotNull(System.getProperty("undercroft.fixtures")) { "undercroft.fixtures is not set" })
 
+    fun addresses(name: String): AddressList =
+        json.decodeFromString(AddressList.serializer(), File(dir, "addresses/$name.json").readText())
+
     fun report(name: String): PropertyReport =
         json.decodeFromString(PropertyReport.serializer(), File(dir, "reports/$name.json").readText())
+
+    /** `saved-report.json`: what `GET /v1/reports/{id}` answers. */
+    fun savedReport(): SavedReport =
+        json.decodeFromString(SavedReport.serializer(), File(dir, "saved-report.json").readText())
 
     /** A whole report as the stream's summary carries it, with its cards in `card_ids` order. */
     fun reportAsSummary(name: String): Pair<ReportSummary, List<CatchCard>> {

@@ -2,5 +2,6 @@
 <resources>
     <string name="app_name">Undercroft</string>
     <string name="tab_search">Search</string>
+    <string name="tab_saved">Saved</string>
     <string name="tab_settings">Settings</string>
 </resources>

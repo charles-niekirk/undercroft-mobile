@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Card detail (3.1). Text the API sends (title, summary, caveats, details values) is shown as it
+  comes. The words here explain how to read a card; none of them says a card is "safe" or "no
+  risk", and an unavailable card is always "not checked", never clear.
+-->
+<resources>
+    <string name="card_detail_title">Card detail</string>
+    <string name="card_detail_missing_heading">This card isn't available</string>
+    <string name="card_detail_missing_body">The report it came from is no longer open here. Go back to the report to see its cards.</string>
+
+    <!-- Stale: prominent, worded, never colour alone. -->
+    <string name="card_detail_stale_heading">Stale result</string>
+    <string name="card_detail_stale_body">This result is older than the service normally keeps data. It was shown only because the source failed this time. Check the source before relying on it.</string>
+
+    <!-- Why a check wasn't made. Each ends by saying it is not a clear result. -->
+    <string name="card_detail_unavailable_heading">Why this wasn't checked</string>
+    <string name="card_detail_unavailable_upstream_error">The data source returned an error, so this check was not made. Try the report again later, or look at the source directly.</string>
+    <string name="card_detail_unavailable_timeout">The data source didn't answer in time, so this check was not made. Try the report again later.</string>
+    <string name="card_detail_unavailable_rate_limited">The data source is limiting how many requests it takes, so this check was not made. Try the report again after a short wait.</string>
+    <string name="card_detail_unavailable_out_of_jurisdiction">This dataset doesn't cover the country this postcode is in. That is a limit of the data, not a finding about the property. Ask the local authority instead.</string>
+    <string name="card_detail_unavailable_not_configured">This service isn't set up to run this check, so nothing was looked up. That is a limit of the service, not a finding about the property.</string>
+    <string name="card_detail_unavailable_no_property_match">The source has no record that could be matched to this property. That is not the same as a clear result: the property may simply not be in the data.</string>
+    <string name="card_detail_unavailable_unrecognised">The service gave a reason this version of the app doesn't recognise. Treat this check as not made.</string>
+
+    <!-- Provenance. -->
+    <string name="card_detail_provenance_heading">Where this came from</string>
+    <string name="card_detail_row_match">How it matched</string>
+    <string name="card_detail_row_distance">Distance</string>
+    <string name="card_detail_row_source">Source</string>
+    <string name="card_detail_row_dataset">Dataset</string>
+    <string name="card_detail_row_link">Check it at</string>
+    <string name="card_detail_row_licence">Licence</string>
+    <string name="card_detail_row_retrieved">Retrieved</string>
+    <string name="card_detail_row_data_as_of">Data as of</string>
+    <string name="card_detail_row_cached">Cached</string>
+    <string name="card_detail_row_stale">Stale</string>
+    <string name="card_detail_distance_value">%1$d m</string>
+    <string name="card_detail_link_open">Open in browser</string>
+    <string name="card_detail_utc">UTC</string>
+
+    <string name="card_detail_cached_yes">Yes. Served from cache, not fetched for this report. The time above is when it was first fetched.</string>
+    <string name="card_detail_cached_no">No. Fetched for this report.</string>
+    <string name="card_detail_stale_yes">Yes. Past its cache lifetime, served only because the source failed.</string>
+    <string name="card_detail_stale_no">No</string>
+
+    <!-- How a finding was tied to the property. A title, then what it means. -->
+    <string name="card_detail_match_contained_in_polygon">Inside a mapped area</string>
+    <string name="card_detail_match_contained_in_polygon_body">The point checked falls within the boundary of the mapped feature.</string>
+    <string name="card_detail_match_proximity_metres">By distance</string>
+    <string name="card_detail_match_proximity_metres_body">The finding is the nearest feature to the point checked, at the distance shown.</string>
+    <string name="card_detail_match_postcode_match">By postcode</string>
+    <string name="card_detail_match_postcode_match_body">Matched on the postcode, not on a point or a building.</string>
+    <string name="card_detail_match_uprn_match">By building</string>
+    <string name="card_detail_match_uprn_match_body">Matched on the chosen property's own UPRN.</string>
+    <string name="card_detail_match_area_statistic">Small-area statistic</string>
+    <string name="card_detail_match_area_statistic_body">A figure for the small area (LSOA) the point is in, not for the property itself.</string>
+    <string name="card_detail_match_address_match">By address</string>
+    <string name="card_detail_match_address_match_body">Matched on address text, which is weaker than a UPRN match.</string>
+    <string name="card_detail_match_unrecognised">Match not recognised</string>
+    <string name="card_detail_match_unrecognised_body">The service used a way of matching this version of the app doesn't recognise. Check the source.</string>
+
+    <!-- Sources, by the API's source id. -->
+    <string name="card_detail_source_postcodes_io">Postcodes.io</string>
+    <string name="card_detail_source_planning_data">planning.data.gov.uk</string>
+    <string name="card_detail_source_ea_flood_warnings">Environment Agency flood warnings</string>
+    <string name="card_detail_source_ea_flood_risk">Environment Agency flood risk</string>
+    <string name="card_detail_source_police_uk">data.police.uk</string>
+    <string name="card_detail_source_os_open_uprn">OS Open UPRN</string>
+    <string name="card_detail_source_onsud">ONS UPRN Directory</string>
+    <string name="card_detail_source_epc">Energy Performance Certificates</string>
+    <string name="card_detail_source_ofcom_broadband">Ofcom broadband</string>
+    <string name="card_detail_source_hmlr_price_paid">HM Land Registry Price Paid</string>
+    <string name="card_detail_source_planit">PlanIt</string>
+    <string name="card_detail_source_london_planning_datahub">London Planning Datahub</string>
+    <string name="card_detail_source_coal_authority">Coal Authority</string>
+    <string name="card_detail_source_radon">Radon potential</string>
+    <string name="card_detail_source_deprivation">Indices of deprivation</string>
+    <string name="card_detail_source_ea_environment">Environment Agency environment data</string>
+    <string name="card_detail_source_defra_noise">Defra noise mapping</string>
+    <string name="card_detail_source_nrw_flood">Natural Resources Wales flood</string>
+    <string name="card_detail_source_sepa_flood">SEPA flood</string>
+    <string name="card_detail_source_unrecognised">Source not recognised</string>
+
+    <!-- Licences by their short name; any other is shown as the API sends it. -->
+    <string name="card_detail_licence_ogl">Open Government Licence v3.0 (%1$s)</string>
+
+    <!-- The generic details renderer. -->
+    <string name="card_detail_details_heading">Details</string>
+    <string name="card_detail_value_yes">Yes</string>
+    <string name="card_detail_value_no">No</string>
+    <string name="card_detail_value_none">None</string>
+    <string name="card_detail_value_not_given">Not given</string>
+    <string name="card_detail_item_number">Item %1$d</string>
+
+    <string-array name="card_detail_months_short">
+        <item>Jan</item>
+        <item>Feb</item>
+        <item>Mar</item>
+        <item>Apr</item>
+        <item>May</item>
+        <item>Jun</item>
+        <item>Jul</item>
+        <item>Aug</item>
+        <item>Sep</item>
+        <item>Oct</item>
+        <item>Nov</item>
+        <item>Dec</item>
+    </string-array>
+</resources>
