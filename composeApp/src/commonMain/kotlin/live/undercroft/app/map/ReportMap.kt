@@ -39,6 +39,7 @@ import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import live.undercroft.app.resources.Res
@@ -61,6 +62,7 @@ import org.maplibre.compose.camera.CameraPosition
 import org.maplibre.compose.expressions.dsl.const
 import org.maplibre.compose.expressions.dsl.image
 import org.maplibre.compose.expressions.value.LineCap
+import org.maplibre.compose.expressions.value.SymbolAnchor
 import org.maplibre.compose.interaction.MapInteractions
 import org.maplibre.compose.layers.FillLayer
 import org.maplibre.compose.layers.LineLayer
@@ -226,6 +228,10 @@ private fun ShapeLayers(
         id = "cards-$key-icon",
         source = anchors,
         iconImage = image(badge, size = DpSize(BadgeSize, BadgeSize)),
+        // Beside the anchor, not on it: a shape that holds the report's point (a flood zone
+        // round the building) would otherwise have its icon hidden under the point's marker.
+        iconAnchor = const(SymbolAnchor.Left),
+        iconOffset = const(DpOffset(BadgeOffset, 0.dp)),
         iconAllowOverlap = const(true),
     )
 }
@@ -393,6 +399,9 @@ private const val DARK_STYLE_URL = "https://tiles.openfreemap.org/styles/dark"
 private val MapHeight = 240.dp
 private val FitPadding = 48.dp
 private val BadgeSize = 24.dp
+
+/** How far right of its anchor a badge starts: clear of the point marker's dot. */
+private val BadgeOffset = 10.dp
 private const val POINT_ZOOM = 15.0
 
 /** The smallest area the camera fits, about 300 m north to south. */
