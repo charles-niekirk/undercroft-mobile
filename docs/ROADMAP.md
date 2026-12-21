@@ -205,7 +205,7 @@ What can run at once. Each wave starts when everything it depends on has merged.
 
 ## Phase 2 — Building precision
 
-- [ ] **2.1 Address picker** — `feat/2.1-address-picker`
+- [x] **2.1 Address picker** — `feat/2.1-address-picker`
   - Depends on: 1.4
   - Model: **Sonnet 5.5** (one endpoint and a list, with the rules already in components)
   - `GET /v1/postcodes/{pc}/addresses`, after the postcode is entered. The list shows:
