@@ -325,7 +325,7 @@ What can run at once. Each wave starts when everything it depends on has merged.
 
 ## Phase 6 — Map
 
-- [ ] **6.1 MapLibre and report map** — `feat/6.1-map`
+- [x] **6.1 MapLibre and report map** — `feat/6.1-map`
   - Depends on: 1.4
   - Model: **Opus 5.5** (choosing a pre-1.0 library and integrating it on both platforms)
   - Choose maplibre-compose 0.21.0 (MapLibre Native) or 0.22.x and later (an
