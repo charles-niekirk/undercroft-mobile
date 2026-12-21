@@ -20,6 +20,8 @@ import live.undercroft.core.client.ClientProvider
 import live.undercroft.core.client.ClientReportEventSource
 import live.undercroft.core.report.ReportRepository
 import live.undercroft.core.report.StreamingReportRepository
+import live.undercroft.core.saved.ApiReportSaver
+import live.undercroft.core.saved.ReportSaver
 import live.undercroft.core.settings.PlatformServices
 import live.undercroft.core.settings.SecretStore
 import live.undercroft.core.settings.SettingsStore
@@ -37,6 +39,7 @@ interface AppGraph : ViewModelGraph {
     val clientProvider: ClientProvider
     val reportRepository: ReportRepository
     val addressRepository: AddressRepository
+    val reportSaver: ReportSaver
     val logoLoader: LogoLoader
 
     @Provides
@@ -78,6 +81,14 @@ interface AppGraph : ViewModelGraph {
         clients: ClientProvider,
         clock: Clock,
     ): AddressRepository = DefaultAddressRepository(ClientAddressSource(clients), clock)
+
+    /** Saves a report (`POST /v1/reports`) on the provider's current client. */
+    @Provides
+    @SingleIn(AppScope::class)
+    fun reportSaver(
+        clients: ClientProvider,
+        clock: Clock,
+    ): ReportSaver = ApiReportSaver(clients, clock)
 
     /**
      * Fetches the Ofcom logo, with its own plain HTTP client: never the SDK's, which sends the

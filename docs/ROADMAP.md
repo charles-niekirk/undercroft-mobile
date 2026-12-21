@@ -269,7 +269,7 @@ What can run at once. Each wave starts when everything it depends on has merged.
 
 ## Phase 4 — Save, share and history
 
-- [ ] **4.1 Save and share** ∥ — `feat/4.1-save-share`
+- [x] **4.1 Save and share** ∥ — `feat/4.1-save-share`
   - Depends on: 1.4
   - Model: **Sonnet 5.5** (one POST and a platform share sheet)
   - A "Save and share" action on a complete report → `POST /v1/reports`.

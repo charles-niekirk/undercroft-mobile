@@ -129,4 +129,30 @@
     <string name="action_retry">Try again</string>
     <string name="action_change_postcode">Change postcode</string>
     <string name="action_open_settings">Open Settings</string>
+
+    <string name="save_heading">Save and share</string>
+    <string name="save_intro">Saves this report on the Undercroft server, for up to 30 days, so anyone with an API key can open it with the id. It can expire sooner, when a source’s terms limit how long its data may be kept.</string>
+    <string name="save_action">Save and share</string>
+    <string name="save_saving">Saving the report…</string>
+    <string name="save_saved_expires">Saved. It expires on %1$s.</string>
+    <string name="save_saved_id">Report id: %1$s</string>
+    <string name="save_saved_secret">Anyone with this id and an Undercroft API key can open the saved report, including any address details in it. Share it only with people who should see it.</string>
+    <string name="save_share_again">Share again</string>
+    <string name="save_failed_heading">The report wasn’t saved</string>
+    <string name="save_error_report_expiring">Some of this report’s data is about to expire, so it can’t be saved yet. Try again after the countdown, when the data will have been fetched afresh.</string>
+    <string name="save_error_saved_report_limit">This API key already holds as many saved reports as it may. Another can be saved once some have expired.</string>
+    <plurals name="save_retry_in_minutes">
+        <item quantity="one">You can try again in about %1$d minute.</item>
+        <item quantity="other">You can try again in about %1$d minutes.</item>
+    </plurals>
+    <plurals name="save_retry_in_hours">
+        <item quantity="one">You can try again in about %1$d hour.</item>
+        <item quantity="other">You can try again in about %1$d hours.</item>
+    </plurals>
+    <plurals name="save_retry_in_days">
+        <item quantity="one">You can try again in about %1$d day.</item>
+        <item quantity="other">You can try again in about %1$d days.</item>
+    </plurals>
+    <string name="share_text_building">Undercroft saved report %1$s\nPostcode %2$s, UPRN %3$s\nExpires %4$s; opens in Undercroft with an API key.</string>
+    <string name="share_text_postcode">Undercroft saved report %1$s\nPostcode %2$s (this postcode’s centre)\nExpires %3$s; opens in Undercroft with an API key.</string>
 </resources>
