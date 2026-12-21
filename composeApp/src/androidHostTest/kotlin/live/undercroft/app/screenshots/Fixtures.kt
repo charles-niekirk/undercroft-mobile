@@ -1,6 +1,7 @@
 package live.undercroft.app.screenshots
 
 import kotlinx.serialization.json.Json
+import undercroft.client.model.AddressList
 import undercroft.client.model.CatchCard
 import undercroft.client.model.PropertyReport
 import undercroft.client.model.ReportSummary
@@ -14,6 +15,9 @@ object Fixtures {
     private val json = Json { ignoreUnknownKeys = true }
     private val dir =
         File(checkNotNull(System.getProperty("undercroft.fixtures")) { "undercroft.fixtures is not set" })
+
+    fun addresses(name: String): AddressList =
+        json.decodeFromString(AddressList.serializer(), File(dir, "addresses/$name.json").readText())
 
     fun report(name: String): PropertyReport =
         json.decodeFromString(PropertyReport.serializer(), File(dir, "reports/$name.json").readText())
