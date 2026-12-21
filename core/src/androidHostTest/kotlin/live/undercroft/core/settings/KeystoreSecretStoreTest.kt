@@ -4,7 +4,9 @@ import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.cancel
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.job
+import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.runTest
 import live.undercroft.core.testing.Fixtures
 import okio.Path.Companion.toOkioPath
@@ -32,16 +34,22 @@ class KeystoreSecretStoreTest {
 
     @AfterTest
     fun cleanUp() {
-        scopes.forEach { it.cancel() }
+        runBlocking { closeStores() }
         dir.deleteRecursively()
     }
 
-    // DataStore allows one instance per file at a time, so each "restart" cancels the last.
-    private fun store(key: SecretKey = aesKey): KeystoreSecretStore {
-        scopes.forEach { it.cancel() }
+    // DataStore allows one instance per file at a time, so each "restart" closes the last.
+    private suspend fun store(key: SecretKey = aesKey): KeystoreSecretStore {
+        closeStores()
         val scope = CoroutineScope(Dispatchers.IO + SupervisorJob()).also(scopes::add)
         val dataStore = PreferenceDataStoreFactory.createWithPath(scope = scope, produceFile = { file.toOkioPath() })
         return KeystoreSecretStore(dataStore) { key }
+    }
+
+    // DataStore frees its file only once its scope has completed, so cancelling isn't enough.
+    private suspend fun closeStores() {
+        scopes.forEach { it.coroutineContext.job.cancelAndJoin() }
+        scopes.clear()
     }
 
     @Test
