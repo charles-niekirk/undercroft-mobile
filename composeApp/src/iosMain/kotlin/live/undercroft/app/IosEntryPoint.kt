@@ -5,6 +5,7 @@ import live.undercroft.app.di.AppGraph
 import live.undercroft.app.di.ProvideAppGraph
 import live.undercroft.app.di.createAppGraph
 import live.undercroft.app.navigation.TabRouter
+import live.undercroft.app.saved.SavedTab
 import live.undercroft.app.search.SearchTab
 import live.undercroft.app.settings.SettingsTab
 import live.undercroft.core.settings.iosPlatformServices
@@ -23,6 +24,11 @@ object IosEntryPoint {
     fun searchTabViewController(): UIViewController =
         ComposeUIViewController {
             ProvideAppGraph(graph) { UndercroftTheme { SearchTab() } }
+        }
+
+    fun savedTabViewController(): UIViewController =
+        ComposeUIViewController {
+            ProvideAppGraph(graph) { UndercroftTheme { SavedTab() } }
         }
 
     fun settingsTabViewController(): UIViewController =

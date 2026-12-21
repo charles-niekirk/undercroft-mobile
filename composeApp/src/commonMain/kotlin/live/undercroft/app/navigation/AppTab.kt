@@ -1,7 +1,8 @@
 package live.undercroft.app.navigation
 
-/** The top-level tabs, in display order. Saved arrives in 4.2. */
+/** The top-level tabs, in display order. */
 enum class AppTab {
     SEARCH,
+    SAVED,
     SETTINGS,
 }

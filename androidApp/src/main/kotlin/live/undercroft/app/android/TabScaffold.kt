@@ -19,6 +19,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import live.undercroft.app.R
 import live.undercroft.app.navigation.AppTab
 import live.undercroft.app.navigation.TabRouter
+import live.undercroft.app.saved.SavedTab
+import live.undercroft.app.saved.rememberSavedTabState
 import live.undercroft.app.search.SearchTab
 import live.undercroft.app.search.rememberSearchTabState
 import live.undercroft.app.settings.SettingsTab
@@ -34,8 +36,9 @@ internal fun TabScaffold(
 ) {
     val selected by tabRouter.selected.collectAsStateWithLifecycle()
     val tabStates = rememberSaveableStateHolder()
-    // Above the tabs, so leaving Search doesn't pop its entries (and stop a report).
+    // Above the tabs, so leaving Search or Saved doesn't pop their entries (and stop a request).
     val searchTab = rememberSearchTabState()
+    val savedTab = rememberSavedTabState()
     Scaffold(
         modifier = modifier,
         bottomBar = {
@@ -55,6 +58,7 @@ internal fun TabScaffold(
         tabStates.SaveableStateProvider(selected.name) {
             when (selected) {
                 AppTab.SEARCH -> SearchTab(tabModifier, searchTab)
+                AppTab.SAVED -> SavedTab(tabModifier, savedTab)
                 AppTab.SETTINGS -> SettingsTab(tabModifier)
             }
         }
@@ -66,6 +70,7 @@ private val AppTab.label: Int
     get() =
         when (this) {
             AppTab.SEARCH -> R.string.tab_search
+            AppTab.SAVED -> R.string.tab_saved
             AppTab.SETTINGS -> R.string.tab_settings
         }
 
@@ -74,5 +79,6 @@ private val AppTab.icon: Int
     get() =
         when (this) {
             AppTab.SEARCH -> R.drawable.ic_tab_search
+            AppTab.SAVED -> R.drawable.ic_tab_saved
             AppTab.SETTINGS -> R.drawable.ic_tab_settings
         }
