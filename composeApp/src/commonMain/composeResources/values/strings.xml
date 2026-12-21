@@ -167,4 +167,22 @@
     <string name="share_text_building">Undercroft saved report %1$s\nPostcode %2$s, UPRN %3$s\nExpires %4$s; opens in Undercroft with an API key.</string>
     <string name="share_text_postcode">Undercroft saved report %1$s\nPostcode %2$s (this postcode’s centre)\nExpires %3$s; opens in Undercroft with an API key.</string>
     <string name="action_try_another_id">Try another id</string>
+
+    <string name="report_map_heading">Map</string>
+    <!-- The report's point, labelled by its precision. Keeps the API's wording. -->
+    <string name="map_point_centroid">This postcode’s centre</string>
+    <string name="map_point_building">The chosen building</string>
+    <string name="map_point_unrecognised">Where the report was checked</string>
+    <string name="map_description">Map of %1$s</string>
+    <plurals name="map_description_shapes">
+        <item quantity="one">Map of %2$s and %1$d mapped check</item>
+        <item quantity="other">Map of %2$s and %1$d mapped checks</item>
+    </plurals>
+    <string name="map_no_shapes">None of these checks has a shape to draw. The marker is where the report was checked.</string>
+    <plurals name="map_legend_count">
+        <item quantity="one">%1$d check</item>
+        <item quantity="other">%1$d checks</item>
+    </plurals>
+    <!-- Shown until the map style's own attribution has loaded. -->
+    <string name="map_attribution_fallback">OpenFreeMap © OpenMapTiles Data from OpenStreetMap</string>
 </resources>

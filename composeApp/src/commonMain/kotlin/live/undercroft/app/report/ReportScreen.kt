@@ -35,6 +35,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.zacsweers.metrox.viewmodel.assistedMetroViewModel
+import live.undercroft.app.map.LatLng
+import live.undercroft.app.map.ReportMap
 import live.undercroft.app.resources.Res
 import live.undercroft.app.resources.action_change_postcode
 import live.undercroft.app.resources.action_open_settings
@@ -47,6 +49,7 @@ import live.undercroft.app.resources.report_failed_cards_discarded
 import live.undercroft.app.resources.report_failed_heading
 import live.undercroft.app.resources.report_in_progress
 import live.undercroft.app.resources.report_in_progress_body
+import live.undercroft.app.resources.report_map_heading
 import live.undercroft.app.resources.report_sources_pending
 import live.undercroft.app.resources.report_starting
 import live.undercroft.app.resources.report_title
@@ -224,6 +227,9 @@ private fun ColumnScope.Complete(
     val report = content.report
     PrecisionStatement(report.precision, report.precisionNote)
     JurisdictionBanner(report.jurisdiction)
+    SectionHeading(stringResource(Res.string.report_map_heading))
+    val point = report.coordinates.wgs84
+    ReportMap(LatLng(point.latitude, point.longitude), report.precision, content.cards)
     SectionHeading(stringResource(Res.string.report_counts_heading))
     SummaryCounts(report.summary)
     saveAndShare?.invoke()

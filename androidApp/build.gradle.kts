@@ -102,4 +102,6 @@ dependencies {
     implementation(projects.composeApp)
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.lifecycle.runtime.compose)
+    // The map engine (MapLibre Native) for the report map.
+    runtimeOnly(libs.maplibre.compose.runtime.opengl.android)
 }
