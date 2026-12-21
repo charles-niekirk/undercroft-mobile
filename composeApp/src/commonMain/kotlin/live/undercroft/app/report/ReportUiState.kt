@@ -46,6 +46,28 @@ sealed interface ReportContent {
     }
 }
 
+/**
+ * The card with [id] in this report so far, or `null` when there isn't one (it hasn't arrived,
+ * or the report failed and its cards were discarded). Card detail reads cards through this, so
+ * a card is never copied into a nav key.
+ */
+fun ReportUiState.card(id: String): CatchCard? =
+    when (val content = content) {
+        is ReportContent.InProgress -> {
+            content.groups.firstNotNullOfOrNull { group ->
+                group.cards.firstOrNull { it.id == id }
+            }
+        }
+
+        is ReportContent.Complete -> {
+            content.cards.firstOrNull { it.id == id }
+        }
+
+        is ReportContent.Failed -> {
+            null
+        }
+    }
+
 /** The cards of one [category], in the order they arrived. */
 data class CardGroup(
     val category: Category,

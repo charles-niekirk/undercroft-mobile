@@ -73,6 +73,7 @@ import undercroft.client.model.Precision
 internal fun ReportScreen(
     key: ReportKey,
     onBack: () -> Unit,
+    onOpenCard: (cardId: String) -> Unit,
     modifier: Modifier = Modifier,
     onChangePostcode: () -> Unit = onBack,
     viewModel: ReportViewModel = assistedMetroViewModel<ReportViewModel, ReportViewModel.Factory> { create(key) },
@@ -87,6 +88,7 @@ internal fun ReportScreen(
                 onRetry = viewModel::retry,
                 onOpenSettings = viewModel::openSettings,
                 onChangePostcode = onChangePostcode,
+                onOpenCard = onOpenCard,
             ),
         modifier = modifier.fillMaxSize(),
     )
@@ -98,6 +100,7 @@ internal class ReportActions(
     val onRetry: () -> Unit,
     val onOpenSettings: () -> Unit,
     val onChangePostcode: () -> Unit,
+    val onOpenCard: (cardId: String) -> Unit,
 )
 
 /**
@@ -122,8 +125,8 @@ internal fun ReportContent(
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
                 when (val content = state.content) {
-                    is ReportContent.InProgress -> InProgress(state, content)
-                    is ReportContent.Complete -> Complete(content, logoLoader)
+                    is ReportContent.InProgress -> InProgress(state, content, actions.onOpenCard)
+                    is ReportContent.Complete -> Complete(content, logoLoader, actions.onOpenCard)
                     is ReportContent.Failed -> Failed(content, actions)
                 }
             }
@@ -160,6 +163,7 @@ private fun TitleBar(
 private fun ColumnScope.InProgress(
     state: ReportUiState,
     content: ReportContent.InProgress,
+    onOpenCard: (String) -> Unit,
 ) {
     Column(
         modifier = Modifier.semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite },
@@ -187,7 +191,7 @@ private fun ColumnScope.InProgress(
     if (state.uprn == null) PrecisionStatement(Precision.POSTCODE_CENTROID_ONLY, precisionNote = null)
     content.groups.forEach { group ->
         SectionHeading(stringResource(group.category.label))
-        group.cards.forEach { card -> Card(card) }
+        group.cards.forEach { card -> Card(card, onOpenCard) }
     }
     if (content.groups.isNotEmpty()) {
         Text(
@@ -202,6 +206,7 @@ private fun ColumnScope.InProgress(
 private fun ColumnScope.Complete(
     content: ReportContent.Complete,
     logoLoader: LogoLoader?,
+    onOpenCard: (String) -> Unit,
 ) {
     val report = content.report
     PrecisionStatement(report.precision, report.precisionNote)
@@ -209,15 +214,17 @@ private fun ColumnScope.Complete(
     SectionHeading(stringResource(Res.string.report_counts_heading))
     SummaryCounts(report.summary)
     SectionHeading(stringResource(Res.string.report_cards_heading))
-    content.cards.forEach { card -> Card(card) }
+    content.cards.forEach { card -> Card(card, onOpenCard) }
     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
     AttributionBlock(report.attributions, logoLoader = logoLoader)
 }
 
 @Composable
-private fun Card(card: CatchCard) {
-    // Card detail arrives in 3.1; until then a card isn't tappable.
-    CatchCardSummary(card, Modifier.fillMaxWidth())
+private fun Card(
+    card: CatchCard,
+    onOpenCard: (String) -> Unit,
+) {
+    CatchCardSummary(card, Modifier.fillMaxWidth(), onClick = { onOpenCard(card.id) })
 }
 
 @Composable
